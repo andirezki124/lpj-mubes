@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>LPJ Mubes Cita Karsa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: pita navy kabinet → kartu lembaga berlogo → chip jabatan → dua panel PDF (LPJ | Lampiran) mengisi sisa layar */
+:root{
+  --navy:#172C50; --navy-2:#1F3A68; --orange:#D9772C; --amber:#E9A93A; --teal:#2BB3B1;
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#1B2638; --muted:#5E6B7E; --line:#D5DDE8; --desk:#E3E8EF;
+  --chip:#E8EDF5; --chip-ink:#1F3A68; --sel:#FBEADB; --on-navy:#FFFFFF; --on-navy-muted:#C9D5E8;
+  --f:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1828; --surface:#16223A; --ink:#E6ECF5; --muted:#9AA9BE; --line:#2A3A57; --desk:#0B1220;
+  --chip:#1F2E4B; --chip-ink:#C9D5E8; --sel:#3A2A1C; --navy:#0C1A33; --navy-2:#1F3A68; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1828; --surface:#16223A; --ink:#E6ECF5; --muted:#9AA9BE; --line:#2A3A57; --desk:#0B1220;
+  --chip:#1F2E4B; --chip-ink:#C9D5E8; --sel:#3A2A1C; --navy:#0C1A33; --navy-2:#1F3A68; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+.band{background:var(--navy);color:var(--on-navy);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.band .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:10px}
+.kab{display:flex;align-items:center;gap:12px;min-width:0}
+.kab img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.kab small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.kab b{display:block;font-size:17px;font-weight:800;letter-spacing:.01em}
+.kab span{display:block;font-size:12px;color:var(--on-navy-muted)}
+.proto{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--on-navy-muted);border:1px solid rgba(201,213,232,.35);padding:4px 10px;border-radius:999px}
+
+.orgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-block:12px 0}
+.org{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink);position:relative;min-width:0}
+.org:hover{border-color:var(--muted)}
+.org img{width:46px;height:46px;object-fit:contain;flex:none}
+.org .t{min-width:0}
+.org b{display:block;font-size:16px;font-weight:800;color:var(--navy-2)}
+.org span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.org[aria-pressed="true"]{border-color:var(--orange);background:var(--sel);box-shadow:inset 0 -3px 0 var(--orange)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .org b{color:var(--ink)}}
+:root[data-theme="dark"] .org b{color:var(--ink)}
+
+.roles{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:12px 4px;scrollbar-width:thin}
+.roles .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-right:2px}
+.roles .sep{width:1px;align-self:stretch;background:var(--line);margin-inline:6px;flex:none}
+.chip{flex:none;font-size:13px;font-weight:600;border:1px solid transparent;background:var(--chip);color:var(--chip-ink);padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--line)}
+.chip[aria-pressed="true"]{background:var(--orange);color:#fff}
+
+.info{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-block:6px 10px;font-size:13px;color:var(--muted)}
+.info b{color:var(--ink);font-size:15px}
+.info .pg{font-variant-numeric:tabular-nums}
+
+.switch{display:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;margin-bottom:10px}
+.switch button{font-size:13px;font-weight:700;padding:8px 18px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--navy-2);color:#fff}
+
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:0 12px}
+.pane{min-width:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;height:78vh}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.bar .nm{display:flex;align-items:center;gap:8px;min-width:0}
+.tag{flex:none;font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:6px;color:#fff;background:var(--navy-2)}
+.pane.lamp .tag{background:var(--teal)}
+.ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.open{flex:none;font-size:12px;font-weight:600;color:var(--orange);text-decoration:none;white-space:nowrap}
+.open:hover{text-decoration:underline}
+.desk{flex:1;min-height:0;overflow:auto;background:var(--desk);padding:14px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.page{flex-shrink:0;width:100%;max-width:760px;aspect-ratio:595.4/841.8;background:#fff;box-shadow:0 1px 4px rgba(10,20,40,.22);position:relative;display:grid;place-items:center}
+.page.land{aspect-ratio:841.8/595.4;max-width:1000px}
+.page img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.page .ld{font-size:12px;color:#8090a5}
+.page .no{position:absolute;top:6px;right:8px;font-size:10px;font-weight:700;color:#5E6B7E;background:rgba(244,246,249,.9);border-radius:4px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.empty{margin:auto;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;color:var(--muted);font-size:14px;line-height:1.55;padding:24px}
+.empty b{color:var(--ink);font-size:15px}
+.empty i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:800;color:var(--chip-ink)}
+.err{color:#B4442A}
+
+@media (min-width:901px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column}
+  main{flex:1;min-height:0}
+  .pane{height:auto;min-height:0}
+}
+@media (max-width:900px){
+  .switch{display:flex}
+  main{grid-template-columns:1fr}
+  main[data-show="lpj"] .pane.lamp, main[data-show="lamp"] .pane.lpj{display:none}
+}
+@media (max-width:560px){
+  .org{flex-direction:column;gap:6px;padding:10px 6px;text-align:center}
+  .org span{display:none}
+  .org img{width:42px;height:42px}
+  .proto{display:none}
+}
+</style>
+</head><body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="kab"><img src="img/citakarsa.png" alt="Logo Kabinet Cita Karsa">
+      <div><small>Kabinet Cita Karsa</small><b>Musyawarah Besar 2026</b><span>Laporan Pertanggungjawaban Pengurus · Jurusan Fisika FMIPA Unmul</span></div></div>
+    <span class="proto">Prototipe · LPJ versi Juni</span>
+  </div>
+</header>
+
+<section class="wrap orgs" id="orgs" aria-label="Pilih lembaga"></section>
+<nav class="wrap roles" id="roles" aria-label="Pilih jabatan"></nav>
+<div class="wrap info" id="info"></div>
+<div class="wrap"><div class="switch" id="switch">
+  <button type="button" data-v="lpj" aria-pressed="true">LPJ</button>
+  <button type="button" data-v="lamp" aria-pressed="false">Lampiran / SPJ</button>
+</div></div>
+
+<main class="wrap" id="main" data-show="lpj">
+  <section class="pane lpj">
+    <div class="bar"><div class="nm"><span class="tag">LPJ</span><span class="ttl" id="lpjT"></span></div><a class="open" id="lpjO" target="_blank" rel="noopener">Buka PDF ↗</a></div>
+    <div class="desk" id="lpjD"></div>
+  </section>
+  <section class="pane lamp">
+    <div class="bar"><div class="nm"><span class="tag">SPJ</span><span class="ttl" id="lampT"></span></div><a class="open" id="lampO" target="_blank" rel="noopener">Buka PDF ↗</a></div>
+    <div class="desk" id="lampD"></div>
+  </section>
+</main>
+
+<script>
+const PDF="lpj.pdf";
+const ORGS=[
+ {id:"imf",abbr:"IMF",full:"Ikatan Mahasiswa Fisika",scope:"Tingkat Jurusan Fisika",logo:"img/imf.png",roles:[
+  {id:"ketua",label:"Ketua Umum",who:"Andi Rezki Afriza",lpj:[1,9]},
+  {id:"sekretaris",label:"Sekretaris Umum",who:"Ade Adriansyah",lpj:[10,16],lamp:["Lampiran A.1–A.5 · Surat, inventaris, database, matriks",80,110]},
+  {id:"bendahara",label:"Bendahara Umum",who:"Sartina",lpj:[16,20],lamp:["Lampiran B.1 · Arus Keuangan IMF",121,121]}]},
+ {id:"himafi",abbr:"HIMAFI",full:"Himpunan Mahasiswa Fisika",scope:"Program Studi Fisika",logo:"img/himafi.png",roles:[
+  {id:"ketua",label:"Ketua",who:"Muhammad Ridho",lpj:[20,21]},
+  {id:"sekretaris",label:"Sekretaris",who:"Felita Agri Pina",lpj:[21,22],lamp:["Lampiran A.6–A.7 · Surat keluar & masuk HIMAFI",111,115]},
+  {id:"bendahara",label:"Bendahara",who:"Gusti Annisa Nur Lathiifa",lpj:[22,24],lamp:["Lampiran B.2–B.4 · Kas wajib, kas turunan, kas HIMAFI",122,128]},
+  {id:"ppi",dept:1,label:"PPI",who:"Muhammad Azriel Al Gifary",lpj:[24,25]},
+  {id:"eksternal",dept:1,label:"Eksternal",who:"Devi Marta",lpj:[25,32]},
+  {id:"kominfo",dept:1,label:"Kominfo",who:"Lisa Widianti",lpj:[32,41],lamp:["Lampiran C · Laporan keuangan Dept. Kominfo",138,143]},
+  {id:"kwu",dept:1,label:"Kewirausahaan",who:"Chiara Dhivania Jayaputri",lpj:[41,48],lamp:["Lampiran C · Laporan keuangan Dept. KWU",144,149]}]},
+ {id:"hmgf",abbr:"HMGF",full:"Himpunan Mahasiswa Geofisika",scope:"Program Studi Geofisika",logo:"img/hmgf.png",roles:[
+  {id:"ketua",label:"Ketua",who:"Muhammad Daffa Dzulfiqar",lpj:[49,50]},
+  {id:"sekretaris",label:"Sekretaris",who:"Istidoa",lpj:[50,50],lamp:["Lampiran A.8 · Surat keluar & masuk HMGF",116,119]},
+  {id:"bendahara",label:"Bendahara",who:"Diva Sidra Nathania",lpj:[50,52],lamp:["Lampiran B.5–B.6 · Kas wajib & kas turunan HMGF",129,136]},
+  {id:"internal",dept:1,label:"Internal",who:"Tomy Mangapul Simamora",lpj:[52,56],lamp:["Lampiran C · Laporan keuangan Dept. Internal",186,188]},
+  {id:"eksternal",dept:1,label:"Eksternal",who:"Aditya Gilang Ramadhan",lpj:[56,61]},
+  {id:"psdm",dept:1,label:"PSDM",who:"Jhonatan Aditya Putra",lpj:[61,65],lamp:["Lampiran C · Laporan keuangan Dept. PSDM",154,173]},
+  {id:"kwu",dept:1,label:"Kewirausahaan",who:"Elisabeth Ida Yanti",lpj:[65,70],lamp:["Lampiran C · Laporan keuangan Dept. KWU",150,153]},
+  {id:"medinfo",dept:1,label:"Medinfo",who:"Destyara Zalfa",lpj:[70,73]},
+  {id:"iptek",dept:1,label:"IPTEK",who:"Rahma Martina Fitri",lpj:[73,78],lamp:["Lampiran C · Laporan keuangan Dept. IPTEK",174,186]}]}
+];
+const $=id=>document.getElementById(id);
+let org=ORGS[0], role=org.roles[0];
+const range=(a,b)=>a===b?`hal. ${a}`:`hal. ${a}–${b}`;
+
+function drawOrgs(){
+  $("orgs").innerHTML=ORGS.map(o=>`<button type="button" class="org" data-o="${o.id}" aria-pressed="${o===org}"><img src="${o.logo}" alt=""><div class="t"><b>${o.abbr}</b><span>${o.full}</span><span>${o.scope}</span></div></button>`).join("");
+}
+function drawRoles(){
+  const inti=org.roles.filter(r=>!r.dept), dept=org.roles.filter(r=>r.dept);
+  const chip=r=>`<button type="button" class="chip" data-r="${r.id}" aria-pressed="${r===role}">${r.label}</button>`;
+  $("roles").innerHTML=`<span class="lbl">Pengurus inti</span>${inti.map(chip).join("")}`+(dept.length?`<span class="sep"></span><span class="lbl">Departemen</span>${dept.map(chip).join("")}`:"");
+}
+function drawInfo(){
+  const jab=role.dept?`Kepala Departemen ${role.label}`:`${role.label} ${org.abbr}`;
+  $("info").innerHTML=`<b>${jab}</b><span>${role.who}</span><span class="pg">LPJ ${range(...role.lpj)}</span><span class="pg">${role.lamp?"Lampiran "+range(role.lamp[1],role.lamp[2]):"Tanpa lampiran khusus"}</span>`;
+  $("lpjT").textContent=`${jab} · ${range(...role.lpj)}`;
+  $("lpjO").href=`${PDF}#page=${role.lpj[0]}`;
+  $("lampT").textContent=role.lamp?role.lamp[0]:"Tidak ada lampiran";
+  $("lampO").hidden=!role.lamp; if(role.lamp)$("lampO").href=`${PDF}#page=${role.lamp[1]}`;
+}
+function fillDesk(desk,a,b){
+  desk.scrollTop=0; desk.innerHTML="";
+  for(let p=a;p<=b;p++){
+    const d=document.createElement("div");d.className="page"+(p>=79?" land":"");
+    d.innerHTML=`<span class="ld">Memuat halaman ${p}…</span><span class="no">${p}</span>`;
+    const im=new Image();im.alt=`Halaman ${p} LPJ`;im.decoding="async";if(p-a>2)im.loading="lazy";
+    im.onload=()=>{d.querySelector(".ld")?.remove()};
+    im.onerror=()=>{const l=d.querySelector(".ld");if(l){l.textContent="Halaman gagal dimuat. Coba “Buka PDF ↗”.";l.classList.add("err")}};
+    im.src=`hal/${String(p).padStart(3,"0")}.jpg`;d.prepend(im);desk.appendChild(d);
+  }
+}
+function drawPanes(){
+  fillDesk($("lpjD"),role.lpj[0],role.lpj[1]);
+  const L=$("lampD");
+  if(role.lamp) fillDesk(L,role.lamp[1],role.lamp[2]);
+  else{L.scrollTop=0;L.innerHTML=`<div class="empty"><i>—</i><b>Tidak ada lampiran khusus</b><span>Bukti kegiatan ${role.dept?"departemen":"jabatan"} ini sudah ada di bagian <em>Dokumentasi</em> pada LPJ di panel kiri.</span></div>`}
+}
+function go(o,r,push=true){
+  org=ORGS.find(x=>x.id===o)||ORGS[0]; role=org.roles.find(x=>x.id===r)||org.roles[0];
+  drawOrgs();drawRoles();drawInfo();drawPanes();
+  const h=`#${org.id}-${role.id}`; if(push&&location.hash!==h)history.replaceState(null,"",h);
+}
+$("orgs").addEventListener("click",e=>{const b=e.target.closest(".org");if(b)go(b.dataset.o,"ketua")});
+$("roles").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){go(org.id,b.dataset.r);b.scrollIntoView({block:"nearest",inline:"nearest"})}});
+function setView(v){$("main").dataset.show=v;document.querySelectorAll("#switch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
+document.querySelectorAll("#switch button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+function fromHash(){const [o,r]=location.hash.slice(1).split("-");go(o,r,false)}
+window.addEventListener("hashchange",fromHash);
+fromHash();
+</script>
+
+</body></html>
