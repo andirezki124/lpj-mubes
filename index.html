@@ -7,17 +7,11 @@
 /* Isi diambil langsung dari Google Doc LPJ IMF 2026 lewat web app Apps Script (form LPJ).
    Lembaga → jabatan → proker; panel kiri = tabel proker Bab 3 + evaluasi, panel kanan = Lampiran 3 laporan keuangan. */
 :root{
-  --navy:#172C50; --navy-2:#1F3A68; --orange:#D9772C; --amber:#E9A93A; --teal:#2BB3B1;
-  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#1B2638; --muted:#5E6B7E; --line:#D5DDE8; --desk:#E3E8EF;
-  --chip:#E8EDF5; --chip-ink:#1F3A68; --sel:#FBEADB; --on-navy:#FFFFFF; --on-navy-muted:#C9D5E8;
+  --navy:#1D4ED8; --navy-2:#2563EB; --orange:#F97316; --amber:#FDBA3B; --teal:#0EA5A4;
+  --bg:#F6F9FF; --surface:#FFFFFF; --ink:#16213A; --muted:#5A6A85; --line:#DCE5F2; --desk:#EAF0F9;
+  --chip:#EEF3FC; --chip-ink:#1D4ED8; --sel:#FFF1E4; --on-navy:#FFFFFF; --on-navy-muted:#E2EBFF; color-scheme:light;
   --f:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F1828; --surface:#16223A; --ink:#E6ECF5; --muted:#9AA9BE; --line:#2A3A57; --desk:#0B1220;
-  --chip:#1F2E4B; --chip-ink:#C9D5E8; --sel:#3A2A1C; --navy:#0C1A33; --navy-2:#1F3A68; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F1828; --surface:#16223A; --ink:#E6ECF5; --muted:#9AA9BE; --line:#2A3A57; --desk:#0B1220;
-  --chip:#1F2E4B; --chip-ink:#C9D5E8; --sel:#3A2A1C; --navy:#0C1A33; --navy-2:#1F3A68; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--f)}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 button{font-family:inherit}
@@ -42,9 +36,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
 .org .t{min-width:0}
 .org b{display:block;font-size:16px;font-weight:800;color:var(--navy-2)}
 .org span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.org[aria-pressed="true"]{border-color:var(--orange);background:var(--sel);box-shadow:inset 0 -3px 0 var(--orange)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .org b{color:var(--ink)}}
-:root[data-theme="dark"] .org b{color:var(--ink)}
+.org[aria-pressed="true"]{border-color:var(--orange);background:var(--sel)!important;box-shadow:inset 0 -3px 0 var(--orange)}
 
 .roles{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:12px 4px;scrollbar-width:thin}
 .roles .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-right:2px}
@@ -77,10 +69,16 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;pad
 .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .open{flex:none;font-size:12px;font-weight:600;color:var(--orange);text-decoration:none;white-space:nowrap}
 .open:hover{text-decoration:underline}
-.desk{flex:1;min-height:0;overflow:auto;background:var(--desk);padding:14px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.desk{flex:1;min-height:0;overflow:auto;background:var(--desk);padding:14px;display:flex;flex-direction:column;align-items:safe center;gap:14px}
+.desk>.sheet{zoom:var(--z,1)}
+.zm{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;flex:none}
+.zm button{border:0;background:transparent;color:var(--ink);font:700 14px var(--f);width:30px;height:28px;cursor:pointer;transition:background .15s}
+.zm button:hover{background:var(--chip)}
+.zm .zv{width:auto;min-width:52px;font-size:12px;padding:0 6px;border-inline:1px solid var(--line);font-variant-numeric:tabular-nums}
+.bar .kn{display:flex;align-items:center;gap:10px;flex:none}
 .empty{margin:auto;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;color:var(--muted);font-size:14px;line-height:1.55;padding:24px}
 .empty b{color:var(--ink);font-size:15px}
-.empty i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:800;color:var(--chip-ink)}
+.empty i{font-style:normal;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(29,78,216,.12);display:grid;place-items:center;font-weight:800;color:var(--chip-ink)}
 .empty button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:8px 16px;background:var(--navy-2);color:#fff;cursor:pointer}
 .err{color:#B4442A}
 
@@ -127,6 +125,9 @@ div.ada{box-shadow:inset 4px 0 0 var(--rc);border-radius:2px}
 .nt .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 .nt .h b{color:var(--c)}
 .nt .h small{color:#6B778A}
+.nt .h button+button{margin-left:0}
+.nt .h button.hp{color:#C2410C;border-color:#F5C2A5}
+.nt .h button.hp.yakin{background:#DC2626;border-color:#DC2626;color:#fff}
 .nt .h button{margin-left:auto;font:600 11.5px var(--f);border:1px solid #CBD3DF;background:#fff;color:#33415A;border-radius:999px;padding:1px 9px;cursor:pointer}
 .nt .lb{font-weight:600;color:#33415A}
 .nt p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -213,19 +214,17 @@ main[data-mode="lamp"] .pane.lamp{display:flex!important}
 .jl .prog .t{white-space:normal}
 .jl .plbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:4px 2px 0}
 .jl .nol{font-size:12.5px;color:var(--muted);padding:4px 2px}
-.dim{position:fixed;inset:var(--hh,64px) 0 0 0;z-index:25;background:rgba(5,10,20,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:pudar .25s}
+.dim{position:fixed;inset:var(--hh,64px) 0 0 0;z-index:25;background:rgba(30,50,90,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:pudar .25s}
 .info .cr{color:var(--muted)}
 .info .gt{opacity:.5}
 .info .pp{font:inherit;font-weight:700;font-size:13px;background:var(--sel);border:1px solid var(--orange);color:var(--ink);padding:3px 10px;border-radius:8px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .info{padding-block:10px 6px}
 
 /* ================= Tampilan kaca + gerak halus ================= */
-:root{--glass:rgba(255,255,255,.62);--glass-2:rgba(255,255,255,.82);--glass-line:rgba(31,58,104,.12);--glow-a:rgba(217,119,44,.16);--glow-b:rgba(43,179,177,.14);--glow-c:rgba(31,58,104,.14);--shadow:0 10px 40px rgba(16,32,64,.10);--ease:cubic-bezier(.2,.8,.2,1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(22,34,58,.55);--glass-2:rgba(20,31,52,.86);--glass-line:rgba(201,213,232,.10);--glow-a:rgba(217,119,44,.20);--glow-b:rgba(43,179,177,.16);--glow-c:rgba(70,110,190,.22);--shadow:0 16px 50px rgba(0,0,0,.35)}}
-:root[data-theme="dark"]{--glass:rgba(22,34,58,.55);--glass-2:rgba(20,31,52,.86);--glass-line:rgba(201,213,232,.10);--glow-a:rgba(217,119,44,.20);--glow-b:rgba(43,179,177,.16);--glow-c:rgba(70,110,190,.22);--shadow:0 16px 50px rgba(0,0,0,.35)}
+:root{--glass:rgba(255,255,255,.74);--glass-2:rgba(255,255,255,.9);--glass-line:rgba(37,99,235,.12);--glow-a:rgba(249,115,22,.18);--glow-b:rgba(14,165,164,.16);--glow-c:rgba(37,99,235,.20);--shadow:0 10px 36px rgba(29,78,216,.10);--ease:cubic-bezier(.2,.8,.2,1)}
 body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent 60%),radial-gradient(700px 500px at 100% 0%,var(--glow-a),transparent 60%),radial-gradient(800px 600px at 60% 110%,var(--glow-b),transparent 60%),var(--bg);background-attachment:fixed}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.band{position:relative;z-index:35;background:rgba(12,26,51,.78);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.08)}
+.band{position:relative;z-index:35;background:linear-gradient(115deg,rgba(29,78,216,.94),rgba(37,99,235,.9) 55%,rgba(14,165,164,.88));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.25);box-shadow:0 6px 24px rgba(29,78,216,.18)}
 .band .wrap{padding-block:12px}
 .kab b{font-size:18px}
 .hb{transition:background .2s,border-color .2s}
@@ -251,14 +250,14 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
 @keyframes masukPil{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .pane{background:var(--glass);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border:1px solid var(--glass-line);border-radius:16px;box-shadow:var(--shadow)}
 .bar{border-bottom-color:var(--glass-line);padding:10px 14px}
-.desk{background:color-mix(in srgb,var(--desk) 70%,transparent)}
+.desk{background:color-mix(in srgb,var(--desk) 80%,transparent)}
 .sheet{border-radius:4px;box-shadow:0 2px 14px rgba(10,20,40,.18)}
 .masuk{animation:masuk .5s var(--ease) both}
 .masuk + .masuk{animation-delay:.05s}
 @keyframes masuk{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes pudar{from{opacity:0}to{opacity:1}}
 .empty{animation:pudar .4s}
-.side{background:var(--glass-2);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border-right:1px solid var(--glass-line);border-radius:0 18px 18px 0;transition:transform .35s var(--ease),visibility .35s;padding-top:6px;display:flex;flex-direction:column}
+.side{box-shadow:12px 0 40px rgba(29,78,216,.14);background:var(--glass-2);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border-right:1px solid var(--glass-line);border-radius:0 18px 18px 0;transition:transform .35s var(--ease),visibility .35s;padding-top:6px;display:flex;flex-direction:column}
 .side h5{margin-top:16px}
 .side .org{background:transparent;border-color:var(--glass-line);transition:border-color .2s,background .2s,transform .2s var(--ease)}
 .side .org:hover{transform:translateX(2px)}
@@ -274,8 +273,8 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
 .umum{animation:masuk .5s var(--ease)}
 
 /* ----- Kelola web (admin) ----- */
-.adm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(5,10,20,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:pudar .25s}
-.admp{width:min(1080px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--glass-2);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid var(--glass-line);border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.4);color:var(--ink);animation:masuk .4s var(--ease)}
+.adm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(30,50,90,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:pudar .25s}
+.admp{width:min(1080px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--glass-2);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid var(--glass-line);border-radius:20px;box-shadow:0 30px 90px rgba(29,78,216,.22);color:var(--ink);animation:masuk .4s var(--ease)}
 .admp.kecil{width:min(400px,100%)}
 .admh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--glass-2);border-bottom:1px solid var(--glass-line);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
 .admh b{font-size:16px}.admh small{display:block;font-size:12px;color:var(--muted);font-weight:500}
@@ -369,11 +368,11 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
 
 <main class="wrap" id="main" data-show="lpj">
   <section class="pane lpj">
-    <div class="bar"><div class="nm"><span class="tag">LPJ</span><span class="ttl" id="lpjT"></span></div><a class="open" id="lpjO" target="_blank" rel="noopener">Buka Google Doc ↗</a></div>
+    <div class="bar"><div class="nm"><span class="tag">LPJ</span><span class="ttl" id="lpjT"></span></div><div class="kn"><div class="zm" data-zp="lpj" role="group" aria-label="Perbesar dokumen"><button type="button" data-zm="-1" aria-label="Perkecil" title="Perkecil (Ctrl + scroll)">−</button><button type="button" class="zv" data-zm="0" title="Kembali ke 100%">100%</button><button type="button" data-zm="1" aria-label="Perbesar" title="Perbesar (Ctrl + scroll)">+</button></div><a class="open" id="lpjO" target="_blank" rel="noopener">Buka Google Doc ↗</a></div></div>
     <div class="desk" id="lpjD"></div>
   </section>
   <section class="pane lamp">
-    <div class="bar"><div class="nm"><span class="tag">SPJ</span><span class="ttl" id="lampT"></span></div><a class="open" id="lampO" target="_blank" rel="noopener">Buka Google Doc ↗</a></div>
+    <div class="bar"><div class="nm"><span class="tag">SPJ</span><span class="ttl" id="lampT"></span></div><div class="kn"><div class="zm" data-zp="lamp" role="group" aria-label="Perbesar dokumen"><button type="button" data-zm="-1" aria-label="Perkecil" title="Perkecil (Ctrl + scroll)">−</button><button type="button" class="zv" data-zm="0" title="Kembali ke 100%">100%</button><button type="button" data-zm="1" aria-label="Perbesar" title="Perbesar (Ctrl + scroll)">+</button></div><a class="open" id="lampO" target="_blank" rel="noopener">Buka Google Doc ↗</a></div></div>
     <div class="desk" id="lampD"></div>
   </section>
 </main>
@@ -444,8 +443,19 @@ function perevisi(){                       // urutan kemunculan nama = urutan wa
 function warna(n){const m=perevisi(),k=kunciNama(n);return m.has(k)?m.get(k).c:(k?PAL[m.size%PAL.length]:"#C5CDD8")}
 const revOf=(pid,k)=>(DATA&&DATA.revisi||[]).filter(r=>r.pid===pid&&(k==null||r.bagian===k));
 const buka=pid=>revOf(pid).filter(r=>!r.selesai).length;
+/* kunci hapus revisi: diberikan server saat revisi dikirim, disimpan di browser penulis */
+let RDEL=null;
+function kunciSemua(){try{return JSON.parse(localStorage.getItem("lpj-revkunci")||"{}")}catch(e){return {}}}
+const kunciRev=id=>kunciSemua()[id];
+function kunciSet(id,k){const m=kunciSemua();if(k)m[id]=k;else delete m[id];try{localStorage.setItem("lpj-revkunci",JSON.stringify(m))}catch(e){}}
+async function hapusRevisi(id,btn){
+  if(RDEL!==id){RDEL=id;redraw();setTimeout(()=>{if(RDEL===id){RDEL=null;redraw()}},5000);return}
+  RDEL=null;btn.disabled=true;btn.textContent="Menghapus…";
+  try{const d=await jsonp({aksi:"hapusrev",id,kunci:kunciRev(id)});kunciSet(id,null);DATA.revisi=d.revisi;redraw()}
+  catch(err){btn.disabled=false;btn.textContent="Gagal";alert("Gagal menghapus: "+err.message)}
+}
 function noteHtml(r,withLabel){
-  return `<div class="nt${r.selesai?" ok":""}" style="--c:${warna(r.nama)}"><div class="h"><b>${esc(r.nama)}</b><small>${esc(r.waktu)}</small>${withLabel?`<span class="lb">· ${esc(r.label)}</span>`:""}${revBuka()?`<button type="button" data-st="${esc(r.id)}" data-v="${r.selesai?0:1}">${r.selesai?"Buka lagi":"Tandai selesai"}</button>`:(r.selesai?"<small>selesai</small>":"")}</div><p>${esc(r.catatan)}</p></div>`;
+  return `<div class="nt${r.selesai?" ok":""}" style="--c:${warna(r.nama)}"><div class="h"><b>${esc(r.nama)}</b><small>${esc(r.waktu)}</small>${withLabel?`<span class="lb">· ${esc(r.label)}</span>`:""}${revBuka()?`<button type="button" data-st="${esc(r.id)}" data-v="${r.selesai?0:1}">${r.selesai?"Buka lagi":"Tandai selesai"}</button>`+(kunciRev(r.id)?`<button type="button" class="hp${RDEL===r.id?" yakin":""}" data-rdel="${esc(r.id)}" title="Hanya kamu (penulis) yang melihat tombol ini">${RDEL===r.id?"Yakin hapus?":"Hapus"}</button>`:""):(r.selesai?"<small>selesai</small>":"")}</div><p>${esc(r.catatan)}</p></div>`;
 }
 /* atribut untuk bagian yang bisa direvisi */
 function rvAttr(k,label,extra=""){
@@ -636,6 +646,21 @@ function jsonp(params,ms=45000){
     sc.src=API+"?"+new URLSearchParams(Object.assign({},params,{cb}));document.body.appendChild(sc);
   });
 }
+/* zoom dokumen per panel: tombol − / + atau Ctrl + scroll (pinch di touchpad) */
+const ZL=[.5,.67,.75,.85,1,1.1,1.25,1.5,1.75,2,2.5,3];
+const Z={lpj:1,lamp:1};
+function zoom(k,arah,nilai){
+  const d=$(k==="lpj"?"lpjD":"lampD"), lama=Z[k];
+  let z=nilai!=null?nilai:arah===0?1:arah>0?(ZL.find(v=>v>lama+.001)||3):([...ZL].reverse().find(v=>v<lama-.001)||.5);
+  z=Math.min(3,Math.max(.5,Math.round(z*100)/100)); if(z===lama)return;
+  const cx=(d.scrollLeft+d.clientWidth/2)/lama, cy=(d.scrollTop+d.clientHeight/2)/lama;
+  Z[k]=z; d.style.setProperty("--z",z);
+  document.querySelector(`.zm[data-zp="${k}"] .zv`).textContent=Math.round(z*100)+"%";
+  d.scrollLeft=cx*z-d.clientWidth/2; d.scrollTop=cy*z-d.clientHeight/2;
+}
+["lpj","lamp"].forEach(k=>$(k==="lpj"?"lpjD":"lampD").addEventListener("wheel",e=>{
+  if(!e.ctrlKey)return; e.preventDefault(); zoom(k,0,Z[k]*Math.exp(-e.deltaY*.0025));
+},{passive:false}));
 function redraw(){drawInfo();drawRoles();drawPanes(true);if(SEL)isiLama()}
 
 /* ----- kotak revisi ----- */
@@ -660,7 +685,7 @@ async function kirimRevisi(){
   b.disabled=true;b.textContent="Mengirim…";m.textContent="";m.className="";
   try{
     const d=await jsonp({aksi:"revisi",pid:SEL.pid,bagian:SEL.k,label:SEL.label,nama,catatan});
-    DATA.revisi=d.revisi;try{localStorage.setItem("lpj-perevisi",nama)}catch(e){}
+    DATA.revisi=d.revisi;if(d.id&&d.kunci)kunciSet(d.id,d.kunci);try{localStorage.setItem("lpj-perevisi",nama)}catch(e){}
     $("rvTeks").value="";m.textContent="Revisi terkirim.";redraw();dotNama();
   }catch(err){m.textContent="Gagal mengirim: "+err.message;m.className="err"}
   finally{b.disabled=false;b.textContent="Kirim revisi"}
@@ -673,6 +698,10 @@ async function ubahStatus(id,v,btn){
 document.addEventListener("click",e=>{
   const st=e.target.closest("button[data-st]");
   if(st){ubahStatus(st.dataset.st,st.dataset.v,st);return}
+  const rd=e.target.closest("button[data-rdel]");
+  if(rd){hapusRevisi(rd.dataset.rdel,rd);return}
+  const zb=e.target.closest(".zm button");
+  if(zb){zoom(zb.closest(".zm").dataset.zp,+zb.dataset.zm);return}
   const r=e.target.closest(".desk .rv");
   if(r)bukaRevisi(r.dataset.k,r.dataset.l);
 });
