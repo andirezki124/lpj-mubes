@@ -174,6 +174,154 @@ main[data-mode="lamp"] .pane.lamp{display:flex!important}
 .lmp img{display:block;max-width:120px;max-height:160px;margin:2px auto}
 .gbr{margin:0 0 14px;text-align:center}
 .gbr img{max-width:100%;border:1px solid #ddd}
+/* Menu bar 3: lembaga → jabatan → proker/lampiran */
+.hb{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(201,213,232,.35);background:rgba(255,255,255,.08);display:grid;place-items:center;cursor:pointer;padding:0}
+.hb:hover{background:rgba(255,255,255,.16)}
+.hb i,.hb i::before,.hb i::after{display:block;width:18px;height:2px;background:#fff;border-radius:2px;position:relative}
+.hb i::before,.hb i::after{content:"";position:absolute;left:0}
+.hb i::before{top:-6px}.hb i::after{top:6px}
+.side{position:fixed;z-index:30;left:0;top:var(--hh,64px);bottom:0;width:min(340px,88vw);background:var(--surface);border-right:1px solid var(--line);box-shadow:8px 0 40px rgba(0,0,0,.35);overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s;padding-bottom:24px}
+.side.on{transform:none;visibility:visible}
+.side .sh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top,0px));background:var(--navy);color:#fff;position:sticky;top:0;z-index:1}
+.side .sh b{font-size:15px}
+.side .sh button{border:0;background:rgba(255,255,255,.14);color:#fff;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer}
+.side h5{margin:14px 16px 6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.side .orgs{grid-template-columns:1fr;gap:6px;padding:0 12px}
+.side .org{padding:7px 10px}
+.side .org img{width:34px;height:34px}
+.side .org b{font-size:14px}
+.side .org span+span{display:none}
+.tree{padding:0 12px;display:flex;flex-direction:column;gap:4px}
+.tree .glbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 4px 2px}
+.jh{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid transparent;background:var(--chip);color:var(--chip-ink);border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit}
+.jh:hover{border-color:var(--line)}
+.jh .jt{flex:1;min-width:0}
+.jh .jt b{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.jh .jt small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jh .cnt{flex:none;font-size:11px;font-weight:700;color:var(--muted)}
+.jh .car{flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.jb.on>.jh .car{transform:rotate(45deg)}
+.jb.cur>.jh{box-shadow:inset 3px 0 0 var(--orange)}
+.jb.on>.jh{background:var(--orange);border-color:var(--orange)}
+.jb.on>.jh .jt b,.jb.on>.jh .jt small,.jb.on>.jh .cnt{color:#fff}
+.jb.on>.jh .car{border-color:#fff}
+.jl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .25s;opacity:0}
+.jb.on>.jl{grid-template-rows:1fr;opacity:1}
+.jli{overflow:hidden;display:flex;flex-direction:column;gap:5px;margin-left:12px;padding-left:10px;border-left:2px solid var(--line)}
+.jb.on .jli{padding-block:5px 6px}
+.jl .prog{max-width:none;width:100%}
+.jl .prog .t{white-space:normal}
+.jl .plbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:4px 2px 0}
+.jl .nol{font-size:12.5px;color:var(--muted);padding:4px 2px}
+.dim{position:fixed;inset:var(--hh,64px) 0 0 0;z-index:25;background:rgba(5,10,20,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:pudar .25s}
+.info .cr{color:var(--muted)}
+.info .gt{opacity:.5}
+.info .pp{font:inherit;font-weight:700;font-size:13px;background:var(--sel);border:1px solid var(--orange);color:var(--ink);padding:3px 10px;border-radius:8px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info{padding-block:10px 6px}
+
+/* ================= Tampilan kaca + gerak halus ================= */
+:root{--glass:rgba(255,255,255,.62);--glass-2:rgba(255,255,255,.82);--glass-line:rgba(31,58,104,.12);--glow-a:rgba(217,119,44,.16);--glow-b:rgba(43,179,177,.14);--glow-c:rgba(31,58,104,.14);--shadow:0 10px 40px rgba(16,32,64,.10);--ease:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(22,34,58,.55);--glass-2:rgba(20,31,52,.86);--glass-line:rgba(201,213,232,.10);--glow-a:rgba(217,119,44,.20);--glow-b:rgba(43,179,177,.16);--glow-c:rgba(70,110,190,.22);--shadow:0 16px 50px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--glass:rgba(22,34,58,.55);--glass-2:rgba(20,31,52,.86);--glass-line:rgba(201,213,232,.10);--glow-a:rgba(217,119,44,.20);--glow-b:rgba(43,179,177,.16);--glow-c:rgba(70,110,190,.22);--shadow:0 16px 50px rgba(0,0,0,.35)}
+body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent 60%),radial-gradient(700px 500px at 100% 0%,var(--glow-a),transparent 60%),radial-gradient(800px 600px at 60% 110%,var(--glow-b),transparent 60%),var(--bg);background-attachment:fixed}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.band{position:relative;z-index:35;background:rgba(12,26,51,.78);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.08)}
+.band .wrap{padding-block:12px}
+.kab b{font-size:18px}
+.hb{transition:background .2s,border-color .2s}
+.hb i{transition:background .2s}
+.hb i::before,.hb i::after{transition:top .25s var(--ease),transform .25s var(--ease)}
+.hb[aria-expanded="true"]{background:var(--orange);border-color:var(--orange)}
+.hb[aria-expanded="true"] i{background:transparent}
+.hb[aria-expanded="true"] i::before{top:0;transform:rotate(45deg)}
+.hb[aria-expanded="true"] i::after{top:0;transform:rotate(-45deg)}
+.live{border-color:rgba(201,213,232,.25);padding:4px;gap:0}
+.live i{margin:0 8px 0 6px;box-shadow:0 0 0 0 rgba(61,214,140,.6)}
+.live.ok i{animation:denyut 2.4s infinite}
+@keyframes denyut{0%{box-shadow:0 0 0 0 rgba(61,214,140,.55)}70%{box-shadow:0 0 0 7px rgba(61,214,140,0)}100%{box-shadow:0 0 0 0 rgba(61,214,140,0)}}
+.live button{display:inline-flex;align-items:center;gap:6px;transition:background .2s}
+.live button:hover{background:rgba(255,255,255,.24)}
+.live button svg{width:13px;height:13px;transition:transform .5s var(--ease)}
+.live button:hover svg{transform:rotate(180deg)}
+.live:not(.ok):not(.bad) button svg{animation:putar 1s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.info{align-items:center}
+.info .pp{transition:background .2s,transform .2s var(--ease);animation:masukPil .4s var(--ease)}
+.info .pp:hover{transform:translateY(-1px)}
+@keyframes masukPil{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.pane{background:var(--glass);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border:1px solid var(--glass-line);border-radius:16px;box-shadow:var(--shadow)}
+.bar{border-bottom-color:var(--glass-line);padding:10px 14px}
+.desk{background:color-mix(in srgb,var(--desk) 70%,transparent)}
+.sheet{border-radius:4px;box-shadow:0 2px 14px rgba(10,20,40,.18)}
+.masuk{animation:masuk .5s var(--ease) both}
+.masuk + .masuk{animation-delay:.05s}
+@keyframes masuk{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pudar{from{opacity:0}to{opacity:1}}
+.empty{animation:pudar .4s}
+.side{background:var(--glass-2);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border-right:1px solid var(--glass-line);border-radius:0 18px 18px 0;transition:transform .35s var(--ease),visibility .35s;padding-top:6px;display:flex;flex-direction:column}
+.side h5{margin-top:16px}
+.side .org{background:transparent;border-color:var(--glass-line);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.side .org:hover{transform:translateX(2px)}
+.jh{transition:background .2s,border-color .2s,color .2s}
+.jh .jt b,.jh .jt small,.jh .cnt{transition:color .2s}
+.jl .prog{transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.jl .prog:hover{transform:translateX(3px);border-color:var(--muted)}
+.sfoot{margin-top:auto;padding:18px 12px 4px}
+.admb{width:100%;display:flex;align-items:center;gap:10px;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:10px 12px;font:600 13px var(--f);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.admb:hover{color:var(--ink);border-color:var(--orange);background:color-mix(in srgb,var(--orange) 8%,transparent)}
+.admb svg{width:16px;height:16px;flex:none}
+.rvbox{background:var(--glass-2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-color:var(--glass-line);animation:masuk .35s var(--ease)}
+.umum{animation:masuk .5s var(--ease)}
+
+/* ----- Kelola web (admin) ----- */
+.adm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(5,10,20,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:pudar .25s}
+.admp{width:min(1080px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--glass-2);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid var(--glass-line);border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.4);color:var(--ink);animation:masuk .4s var(--ease)}
+.admp.kecil{width:min(400px,100%)}
+.admh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--glass-2);border-bottom:1px solid var(--glass-line);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+.admh b{font-size:16px}.admh small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.admh .x{border:0;background:var(--chip);color:var(--chip-ink);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;flex:none}
+.admb2{padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px;font-size:13.5px}
+.admp .tabs{display:flex;gap:4px;padding:3px;background:var(--chip);border-radius:12px;width:max-content;max-width:100%;overflow-x:auto}
+.admp .tabs button{border:0;background:transparent;color:var(--muted);font:700 13px var(--f);padding:8px 16px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap}
+.admp .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.admp label.l{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted)}
+.admp input[type=text],.admp input[type=password],.admp select,.admp textarea{font:14px var(--f);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+.admp textarea{resize:vertical;min-height:80px}
+.admp .tb{font:700 13px var(--f);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 14px;cursor:pointer;transition:filter .2s,background .2s}
+.admp .tb.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.admp .tb.del{color:#D9534F;border-color:color-mix(in srgb,#D9534F 40%,transparent);background:transparent}
+.admp .tb.del.yakin{background:#C9443F;border-color:#C9443F;color:#fff}
+.admp .tb:disabled{opacity:.6;cursor:wait}
+.admp .tb.kc{font-size:12px;padding:4px 10px}
+.admp .nt2{font-size:12.5px;color:var(--muted);margin:0}
+.admp .err{color:#E5674F}
+.afl{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.afl>label{min-width:140px}.afl>label.q{flex:1;min-width:200px}
+.ar{width:100%;border-collapse:collapse;font-size:13px}
+.ar th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.ar td{padding:9px 8px;border-bottom:1px solid var(--glass-line);vertical-align:top}
+.ar td.w{white-space:nowrap;color:var(--muted);font-size:12px}
+.ar .nm{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.ar .nm i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.ar tr.ok td{opacity:.55}.ar tr.ok .ct{text-decoration:line-through}
+.ar .ct{white-space:pre-wrap;overflow-wrap:anywhere}
+.ar .bg small{display:block;color:var(--muted)}
+.ar .ak{display:flex;gap:6px;flex-wrap:wrap}
+.agrp{border:1px solid var(--glass-line);border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--surface) 50%,transparent)}
+.agrp h4{margin:0 0 8px;font-size:13px}
+.achk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:5px 16px}
+.achk label{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
+.achk input{margin-top:3px;accent-color:var(--orange)}
+.anama{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 16px}
+.asw{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;cursor:pointer}
+.asw input{accent-color:var(--orange);width:18px;height:18px}
+.arow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.arow>label{flex:1;min-width:160px}
+.asec{display:flex;flex-direction:column;gap:10px}
+.asec h4{margin:0;font-size:14px}
+.tw2{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:560px){.side .org{flex-direction:row;text-align:left;padding:7px 10px;gap:12px}.side .org span:first-of-type{display:block}.side .org img{width:34px;height:34px}}
 @media (min-width:901px){
   html,body{height:100%}
   body{display:flex;flex-direction:column}
@@ -198,18 +346,22 @@ main[data-mode="lamp"] .pane.lamp{display:flex!important}
 
 <header class="band">
   <div class="wrap">
-    <div class="kab"><img src="img/citakarsa.png" alt="Logo Kabinet Cita Karsa">
-      <div><small>Kabinet Cita Karsa</small><b>Musyawarah Besar 2026</b><span>Laporan Pertanggungjawaban Pengurus · Jurusan Fisika FMIPA Unmul</span></div></div>
+    <div class="kab"><button type="button" class="hb" id="hb" aria-label="Buka menu lembaga, jabatan, dan proker" aria-controls="side" aria-expanded="false"><i></i></button><img src="img/citakarsa.png" alt="Logo Kabinet Cita Karsa">
+      <div><small>Kabinet Cita Karsa</small><b>Musyawarah Besar 2026</b></div></div>
     <div class="kanan"><a class="pdn" href="https://andirezki124.github.io/form-lpj/panduan.html" target="_blank" rel="noopener">Panduan ↗</a>
-    <div class="live" id="live"><i></i><span id="liveT">Mengambil data dari Google Doc…</span><button type="button" id="reload">Perbarui</button></div></div>
+    <div class="live" id="live"><i></i><span id="liveT" class="vh">Mengambil data dari Google Doc…</span><button type="button" id="reload" title="Perbarui data dari Google Doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Perbarui</button></div></div>
   </div>
 </header>
 
 <div class="wrap" id="umumW" hidden><div class="umum"><b>Pengumuman</b><span id="umum"></span></div></div>
-<section class="wrap orgs" id="orgs" aria-label="Pilih lembaga"></section>
-<nav class="wrap roles" id="roles" aria-label="Pilih jabatan"></nav>
 <div class="wrap info" id="info"></div>
-<nav class="wrap progs" id="progs" aria-label="Pilih program kerja"></nav>
+<aside class="side" id="side" aria-label="Menu LPJ">
+  <h5>Lembaga</h5><section class="orgs" id="orgs"></section>
+  <h5>Jabatan &amp; proker</h5><nav class="tree" id="roles"></nav>
+  <div class="sfoot"><button type="button" class="admb" id="admBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kelola web</button></div>
+</aside>
+<div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-label="Kelola web"><div class="admp" id="admP"></div></div>
+<div class="dim" id="dim" hidden></div>
 <div class="wrap"><div class="switch" id="switch">
   <button type="button" data-v="lpj" aria-pressed="true">LPJ</button>
   <button type="button" data-v="lamp" aria-pressed="false">Lampiran / SPJ</button>
@@ -279,6 +431,7 @@ const SET=()=>(DATA&&DATA.setelan)||{revisiBuka:true,pengumuman:"",nama:{}};
 const revBuka=()=>SET().revisiBuka!==false;
 const siapa=(o,r)=>(SET().nama||{})[o.id+"-"+r.id]||r.who;
 let DATA=null, DOC="#", org=ORGS[0], role=org.roles[0], prog=null, SEL=null;
+let MORG=org, MROLE=role.id;                 // lembaga & jabatan yang sedang dibuka di menu
 
 /* ----- revisi ----- */
 const PAL=["#E03131","#1971C2","#2F9E44","#9C36B5","#E8590C","#0C8599","#C2255C","#5C940D","#3B5BDB","#A0522D","#D6336C","#087F5B"];
@@ -310,28 +463,45 @@ const lampiranOf=(o,r)=>DATA&&DATA.lampiran?DATA.lampiran.filter(l=>l.lem.toLowe
   .map(l=>Object.assign(l,{id:"L"+l.kode,lamp:true,subbab:"Lampiran "+l.kode,selesai:l.waktu})):[];
 
 function drawOrgs(){
-  $("orgs").innerHTML=ORGS.map(o=>`<button type="button" class="org" data-o="${o.id}" aria-pressed="${o===org}"><img src="${o.logo}" alt=""><div class="t"><b>${o.abbr}</b><span>${o.full}</span><span>${o.scope}</span></div></button>`).join("");
+  $("orgs").innerHTML=ORGS.map(o=>`<button type="button" class="org" data-o="${o.id}" aria-pressed="${o===MORG}"><img src="${o.logo}" alt=""><div class="t"><b>${o.abbr}</b><span>${o.full}</span><span>${o.scope}</span></div></button>`).join("");
 }
 function drawRoles(){
-  const inti=org.roles.filter(r=>!r.dept), dept=org.roles.filter(r=>r.dept);
-  const chip=r=>`<button type="button" class="chip" data-r="${r.id}" aria-pressed="${r===role}">${r.label}</button>`;
-  $("roles").innerHTML=`<span class="lbl">Pengurus inti</span>${inti.map(chip).join("")}`+(dept.length?`<span class="sep"></span><span class="lbl">Departemen</span>${dept.map(chip).join("")}`:"");
+  const o=MORG;
+  const progBtn=(p,i,r)=>{
+    const on=o===org&&r===role&&p===prog, rc=buka(p.id);
+    return p.lamp
+      ?`<button type="button" class="prog lp" data-r="${r.id}" data-p="${p.id}" aria-pressed="${on}"><span class="dot${p.waktu?" on":""}"></span><span class="n">${esc(p.kode)}</span><span class="t">${esc(p.judul)}</span>${rc?`<span class="rc" title="Revisi terbuka">${rc}</span>`:""}</button>`
+      :`<button type="button" class="prog" data-r="${r.id}" data-p="${p.id}" aria-pressed="${on}"><span class="dot${p.selesai?" on":""}"></span><span class="n">${i+1}.</span><span class="t">${esc(p.judul)}</span>${rc?`<span class="rc" title="Revisi terbuka">${rc}</span>`:""}</button>`;
+  };
+  const jab=r=>{
+    const ps=prokerOf(o,r), ls=lampiranOf(o,r), open=MROLE===r.id;
+    const rc=ps.concat(ls).reduce((n,p)=>n+buka(p.id),0);
+    const isi=!DATA?`<span class="nol">Memuat…</span>`
+      :(ps.length||ls.length)?(ps.length?`<span class="plbl">Proker</span>${ps.map((p,i)=>progBtn(p,i,r)).join("")}`:"")+(ls.length?`<span class="plbl">Lampiran</span>${ls.map(l=>progBtn(l,0,r)).join("")}`:"")
+      :`<span class="nol">Tidak ada program kerja.</span>`;
+    return `<div class="jb${open?" on":""}${o===org&&r===role?" cur":""}"><button type="button" class="jh" data-j="${r.id}" aria-expanded="${open}"><span class="jt"><b>${esc(r.dept?"Dept. "+r.label:r.label)}</b><small>${esc(siapa(o,r))}</small></span>${DATA?`<span class="cnt">${ps.length+ls.length}</span>`:""}${rc?`<span class="rc" title="Revisi terbuka">${rc}</span>`:""}<i class="car"></i></button><div class="jl"><div class="jli">${isi}</div></div></div>`;
+  };
+  const inti=o.roles.filter(r=>!r.dept), dept=o.roles.filter(r=>r.dept);
+  $("roles").innerHTML=`<span class="glbl">Pengurus inti</span>${inti.map(jab).join("")}`+(dept.length?`<span class="glbl">Departemen</span>${dept.map(jab).join("")}`:"");
+}
+function bukaMenu(){
+  MORG=org;MROLE=role.id;drawOrgs();drawRoles();
+  $("side").classList.add("on");$("dim").hidden=false;$("hb").setAttribute("aria-expanded","true");
+  const c=$("side").querySelector(".jb.on");c&&c.scrollIntoView({block:"nearest"});
+  const f=$("side").querySelector('.org[aria-pressed="true"]');f&&f.focus({preventScroll:true});
+}
+function tutupMenu(){
+  if(!$("side").classList.contains("on"))return;
+  $("side").classList.remove("on");$("dim").hidden=true;$("hb").setAttribute("aria-expanded","false");$("hb").focus({preventScroll:true});
 }
 function drawInfo(){
   const jab=role.dept?`Kepala Departemen ${role.label}`:`${role.label} ${org.abbr}`;
-  const ps=prokerOf(org,role), isi=ps.filter(p=>p.selesai).length, ls=lampiranOf(org,role);
-  $("info").innerHTML=`<b>${esc(jab)}</b><span>${esc(siapa(org,role))}</span>`+(DATA?`<span>${ps.length} program kerja · ${isi} sudah diisi${ls.length?` · ${ls.length} lampiran (${ls.filter(l=>l.waktu).length} diisi)`:""}</span>`:"")+
+  const ps=prokerOf(org,role);
+  const pj=prog?(prog.lamp?`Lampiran ${prog.kode} ${prog.judul}`:`${ps.indexOf(prog)+1}. ${prog.judul}`):"";
+  $("info").innerHTML=`<span class="cr">${org.abbr} <span class="gt">›</span></span><b>${esc(jab)}</b><span>${esc(siapa(org,role))}</span>`+(pj?`<span class="gt">›</span><button type="button" class="pp" id="ppBtn" title="Ganti proker">${esc(pj)}</button>`:"")+
     (DATA&&perevisi().size?`<span class="rvleg">Perevisi: ${[...perevisi().values()].map(v=>`<i style="--c:${v.c}">${esc(v.nama)}</i>`).join("")}</span>`:"")+
     (DATA?`<span class="hint">${revBuka()?"Klik bagian tabel mana pun untuk menambah revisi.":"Revisi sedang ditutup."}</span>`:"");
 }
-function drawProgs(){
-  const ps=prokerOf(org,role), ls=lampiranOf(org,role);
-  $("progs").hidden=!ps.length&&!ls.length;
-  const lchip=l=>`<button type="button" class="prog lp" data-p="${l.id}" aria-pressed="${l===prog}" title="Lampiran ${esc(l.kode)} ${esc(l.judul)}"><span class="dot${l.waktu?" on":""}"></span><span class="n">${esc(l.kode)}</span><span class="t">${esc(l.judul)}</span>${buka(l.id)?`<span class="rc" title="Revisi terbuka">${buka(l.id)}</span>`:""}</button>`;
-  $("progs").innerHTML=(ps.length?`<span class="plbl">Proker</span>`:"")+ps.map((p,i)=>`<button type="button" class="prog" data-p="${p.id}" aria-pressed="${p===prog}" title="${esc(p.judul)}"><span class="dot${p.selesai?" on":""}"></span><span class="n">${i+1}.</span><span class="t">${esc(p.judul)}</span>${buka(p.id)?`<span class="rc" title="Revisi terbuka">${buka(p.id)}</span>`:""}</button>`).join("")
-    +(ls.length?`${ps.length?'<span class="psep"></span>':""}<span class="plbl">Lampiran</span>${ls.map(lchip).join("")}`:"");
-}
-
 function mtEmpty(icon,title,text,btn){
   return `<div class="empty"><i>${icon}</i><b>${title}</b><span>${text}</span>${btn||""}</div>`;
 }
@@ -384,6 +554,7 @@ function drawPanes(keep){
   const L=$("lpjD"), R=$("lampD"), sl=L.scrollTop, sr=R.scrollTop;
   if(!keep){L.scrollTop=0;R.scrollTop=0}
   try{drawPanes2(L,R)}finally{if(keep){L.scrollTop=sl;R.scrollTop=sr}}
+  if(!keep)[L,R].forEach(d=>{const c=d.firstElementChild;if(c){c.classList.remove("masuk");void c.offsetWidth;c.classList.add("masuk")}});
 }
 function lampSheet(l){
   const kas=l.jenis==="kasA"||l.jenis==="kasB", kol=l.kolom||[], b=l.baris||[];
@@ -449,7 +620,8 @@ function go(o,r,pid,push=true){
   org=ORGS.find(x=>x.id===o)||ORGS[0]; role=org.roles.find(x=>x.id===r)||org.roles[0];
   const ps=prokerOf(org,role).concat(lampiranOf(org,role)); prog=ps.find(p=>String(p.id)===String(pid))||ps[0]||null;
   if(SEL&&(!prog||SEL.pid!==prog.id)){SEL=null;$("rvbox").hidden=true}
-  drawOrgs();drawRoles();drawInfo();drawProgs();drawPanes();
+  MORG=org;MROLE=role.id;
+  drawOrgs();drawRoles();drawInfo();drawPanes();
   const h=`#${org.id}-${role.id}`+(prog?`-${prog.id}`:""); if(push&&location.hash!==h)history.replaceState(null,"",h);
 }
 function fromHash(){const [o,r,p]=location.hash.slice(1).split("-");go(o,r,p,false)}
@@ -464,7 +636,7 @@ function jsonp(params,ms=45000){
     sc.src=API+"?"+new URLSearchParams(Object.assign({},params,{cb}));document.body.appendChild(sc);
   });
 }
-function redraw(){drawInfo();drawProgs();drawPanes(true);if(SEL)isiLama()}
+function redraw(){drawInfo();drawRoles();drawPanes(true);if(SEL)isiLama()}
 
 /* ----- kotak revisi ----- */
 function bukaRevisi(k,label){
@@ -508,7 +680,7 @@ $("rvX").onclick=tutupRevisi;
 $("rvKirim").onclick=kirimRevisi;
 $("rvNama").addEventListener("input",dotNama);
 $("rvTeks").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))kirimRevisi()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&SEL)tutupRevisi()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("adm").hidden)admTutup();else if($("side").classList.contains("on"))tutupMenu();else if(SEL)tutupRevisi()});
 
 function muat(){
   const live=$("live"); live.className="live"; $("liveT").textContent="Mengambil data dari Google Doc…";
@@ -516,20 +688,171 @@ function muat(){
   jsonp({data:1}).then(d=>{
     const awal=!DATA; DATA=d; DOC=d.doc||"#";
     const um=String(SET().pengumuman||"").trim(); $("umumW").hidden=!um; $("umum").textContent=um;
-    if(!revBuka()&&SEL){SEL=null;$("rvbox").hidden=true} live.className="live ok"; $("liveT").textContent="Langsung dari Google Doc · "+d.dimuat;
+    if(!revBuka()&&SEL){SEL=null;$("rvbox").hidden=true} live.className="live ok"; $("liveT").textContent="Langsung dari Google Doc · "+d.dimuat; live.title="Data langsung dari Google Doc · dimuat "+d.dimuat;
     if(awal){const h=location.hash.slice(1).split("-");go(h[0]||org.id,h[1]||role.id,h[2],false)}
     else{const pid=prog&&prog.id;go(org.id,role.id,pid,false);if(SEL)isiLama()}
-  }).catch(()=>{live.className="live bad";$("liveT").textContent="Gagal memuat data";if(!DATA)drawPanes()});
+  }).catch(()=>{live.className="live bad";$("liveT").textContent="Gagal memuat data";live.title="Gagal memuat data, tekan Perbarui";if(!DATA)drawPanes()});
 }
 
-$("orgs").addEventListener("click",e=>{const b=e.target.closest(".org");if(b)go(b.dataset.o,"ketua")});
-$("roles").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){go(org.id,b.dataset.r);b.scrollIntoView({block:"nearest",inline:"nearest"})}});
-$("progs").addEventListener("click",e=>{const b=e.target.closest(".prog");if(b){go(org.id,role.id,b.dataset.p);b.scrollIntoView({block:"nearest",inline:"nearest"})}});
+$("orgs").addEventListener("click",e=>{const b=e.target.closest(".org");if(!b)return;MORG=ORGS.find(o=>o.id===b.dataset.o)||ORGS[0];MROLE=MORG===org?role.id:null;drawOrgs();drawRoles()});
+$("roles").addEventListener("click",e=>{
+  const p=e.target.closest(".prog");
+  if(p){go(MORG.id,p.dataset.r,p.dataset.p);tutupMenu();return}
+  const j=e.target.closest(".jh");
+  if(j){
+    const jb=j.parentElement, on=!jb.classList.contains("on");
+    $("roles").querySelectorAll(".jb.on").forEach(x=>{x.classList.remove("on");x.firstElementChild.setAttribute("aria-expanded","false")});
+    jb.classList.toggle("on",on);j.setAttribute("aria-expanded",String(on));MROLE=on?j.dataset.j:null;
+  }
+});
+$("hb").onclick=()=>$("side").classList.contains("on")?tutupMenu():bukaMenu();
+$("dim").onclick=tutupMenu;
+const ukurHeader=()=>document.documentElement.style.setProperty("--hh",document.querySelector(".band").offsetHeight+"px");
+ukurHeader();window.addEventListener("resize",ukurHeader);
+$("info").addEventListener("click",e=>{if(e.target.closest("#ppBtn"))bukaMenu()});
 function setView(v){$("main").dataset.show=v;document.querySelectorAll("#switch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
 document.querySelectorAll("#switch button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 $("reload").onclick=muat;
 window.addEventListener("hashchange",fromHash);
+
+/* ================= Kelola web (PIN admin, lewat menu bar 3) ================= */
+const AD={tok:null,set:null,rev:[],daftar:null,tab:"rev",f:{lem:"",st:"",nama:"",q:""},yakin:null,msg:"",pmsg:""};
+try{AD.tok=sessionStorage.getItem("lpj-adm")}catch(e){}
+const LEMS=["IMF","HIMAFI","HMGF"];
+const aErr=e=>String(e&&e.message||e).replace(/^Error:\s*/,"");
+function admSimpanTok(t){AD.tok=t;try{t?sessionStorage.setItem("lpj-adm",t):sessionStorage.removeItem("lpj-adm")}catch(e){}}
+function admBuka(){
+  tutupMenu();$("adm").hidden=false;
+  if(AD.tok&&AD.set)return admRender();
+  if(AD.tok){admLoginView("Memuat…");jsonp({aksi:"adm_muat",tok:AD.tok}).then(admTerima).catch(e=>{admSimpanTok(null);admLoginView("")});return}
+  admLoginView("");
+}
+function admTutup(){$("adm").hidden=true;$("admBtn").focus({preventScroll:true})}
+function admTerima(r){if(r.token)admSimpanTok(r.token);AD.set=r.setelan;AD.rev=r.revisi||[];AD.daftar=r.daftar;admRender()}
+function admLoginView(msg){
+  $("admP").className="admp kecil";
+  $("admP").innerHTML=`<div class="admh"><div><b>Kelola web</b><small>Khusus admin LPJ</small></div><button type="button" class="x" data-ax="tutup" aria-label="Tutup">✕</button></div>
+  <form class="admb2" id="admLogin"><label class="l">PIN admin<input type="password" id="admPin" inputmode="numeric" autocomplete="current-password" maxlength="12"></label>
+  <button type="submit" class="tb pri">Masuk</button><p class="nt2${msg&&msg!=="Memuat…"?" err":""}" id="admMsg">${esc(msg)}</p></form>`;
+  setTimeout(()=>{const i=$("admPin");i&&i.focus()},60);
+}
+function admGagal(e,el){
+  const m=aErr(e);
+  if(/Sesi habis/.test(m)){admSimpanTok(null);AD.set=null;admLoginView(m);return}
+  if(el){el.textContent="Gagal: "+m;el.className="nt2 err"}else alert("Gagal: "+m);
+}
+function admJudul(r){
+  const pid=String(r.pid), d=AD.daftar||{proker:[],lampiran:[]};
+  if(/^L/.test(pid)){const x=d.lampiran.find(l=>"L"+l.kode===pid);return x?{lem:x.lem,j:`Lampiran ${x.kode} · ${x.judul}`}:{lem:"",j:pid}}
+  const x=d.proker.find(p=>String(p.id)===pid);return x?{lem:x.lem,j:`${x.subbab} · ${x.judul}`}:{lem:"",j:pid};
+}
+function admWarna(){const m=new Map();AD.rev.forEach(r=>{const k=kunciNama(r.nama);if(k&&!m.has(k))m.set(k,{nama:r.nama,c:PAL[m.size%PAL.length]})});return m}
+function admRender(){
+  $("admP").className="admp";
+  const t=AD.tab;
+  $("admP").innerHTML=`<div class="admh"><div><b>Kelola web</b><small>Revisi, tampilan, dan keamanan web LPJ</small></div>
+    <div style="display:flex;gap:8px;align-items:center"><button type="button" class="tb kc" data-ax="keluar">Keluar admin</button><button type="button" class="x" data-ax="tutup" aria-label="Tutup">✕</button></div></div>
+    <div class="admb2"><div class="tabs" role="tablist">${[["rev","Revisi"],["web","Tampilan web"],["aman","Keamanan"]].map(([k,l])=>`<button type="button" role="tab" data-at="${k}" aria-selected="${t===k}">${l}</button>`).join("")}</div>
+    ${t==="rev"?admRev():t==="web"?admWeb():admAman()}</div>`;
+}
+function admRev(){
+  const w=admWarna(), f=AD.f;
+  const list=AD.rev.map(r=>Object.assign({b:admJudul(r)},r)).filter(r=>(!f.lem||r.b.lem===f.lem)&&(!f.st||(f.st==="ok")===!!r.selesai)&&(!f.nama||kunciNama(r.nama)===f.nama)
+    &&(!f.q||(r.catatan+" "+r.label+" "+r.b.j+" "+r.nama).toLowerCase().includes(f.q.toLowerCase()))).reverse();
+  return `<p class="nt2">${AD.rev.length} revisi · ${AD.rev.filter(r=>!r.selesai).length} belum selesai. Hapus hanya revisi yang salah tulis; yang sudah dikerjakan cukup ditandai selesai.</p>
+  <div class="afl">
+    <label class="l">Lembaga<select data-af="lem"><option value="">Semua</option>${LEMS.map(l=>`<option ${f.lem===l?"selected":""}>${l}</option>`).join("")}</select></label>
+    <label class="l">Status<select data-af="st"><option value="">Semua</option><option value="buka" ${f.st==="buka"?"selected":""}>Belum selesai</option><option value="ok" ${f.st==="ok"?"selected":""}>Selesai</option></select></label>
+    <label class="l">Perevisi<select data-af="nama"><option value="">Semua</option>${[...w].map(([k,v])=>`<option value="${esc(k)}" ${f.nama===k?"selected":""}>${esc(v.nama)}</option>`).join("")}</select></label>
+    <label class="l q">Cari<input type="text" id="admQ" data-af="q" value="${esc(f.q)}" placeholder="Kata dalam catatan, bagian, atau nama"></label>
+    <button type="button" class="tb" data-ax="muat">Muat ulang</button></div>
+  <div class="tw2"><table class="ar"><thead><tr><th>Waktu</th><th>Bagian</th><th>Perevisi</th><th>Catatan</th><th></th></tr></thead><tbody>
+  ${list.map(r=>`<tr class="${r.selesai?"ok":""}"><td class="w">${esc(r.waktu)}</td><td class="bg">${esc(r.b.j)}<small>${esc(r.label)}</small></td>
+    <td><span class="nm" style="--c:${(w.get(kunciNama(r.nama))||{}).c||"#999"}"><i></i>${esc(r.nama)}</span></td><td class="ct">${esc(r.catatan)}</td>
+    <td><div class="ak"><button type="button" class="tb kc" data-ast="${esc(r.id)}" data-v="${r.selesai?0:1}">${r.selesai?"Buka lagi":"Selesai"}</button>
+    <button type="button" class="tb kc del${AD.yakin===r.id?" yakin":""}" data-adel="${esc(r.id)}">${AD.yakin===r.id?"Yakin? Klik lagi":"Hapus"}</button></div></td></tr>`).join("")
+    ||`<tr><td colspan="5" class="nt2" style="padding:16px 8px">Tidak ada revisi${AD.rev.length?" yang cocok dengan saringan":""}.</td></tr>`}
+  </tbody></table></div>`;
+}
+function admWeb(){
+  const s=AD.set, sem=new Set((s.sembunyi||[]).map(String)), d=AD.daftar||{proker:[],lampiran:[]};
+  const grup=LEMS.map(l=>`<div class="agrp"><h4>${l}</h4><div class="achk">${d.proker.filter(p=>p.lem===l).map(p=>`<label><input type="checkbox" data-tampil="${p.id}" ${sem.has(String(p.id))?"":"checked"}> <span>${esc(p.subbab)} ${esc(p.judul)}</span></label>`).join("")}
+    ${d.lampiran.filter(x=>x.lem===l).map(x=>`<label><input type="checkbox" data-tampil="L${x.kode}" ${sem.has("L"+x.kode)?"":"checked"}> <span>Lampiran ${esc(x.kode)} ${esc(x.judul)}</span></label>`).join("")}</div></div>`).join("");
+  const nama=ORGS.flatMap(o=>o.roles.map(r=>`<label class="l">${esc(r.dept?"Kadep "+r.label:r.label)} ${o.abbr}<input type="text" data-anama="${o.id}-${r.id}" value="${esc((s.nama||{})[o.id+"-"+r.id]||"")}" placeholder="${esc(r.who)}" maxlength="80"></label>`)).join("");
+  return `<div class="asec"><label class="asw"><input type="checkbox" id="admRB" ${s.revisiBuka?"checked":""}> Revisi dibuka</label>
+      <p class="nt2">Kalau dimatikan, revisi lama tetap tampil tetapi tidak bisa ditambah atau diubah dari web.</p></div>
+    <div class="asec"><label class="l">Pengumuman di web<textarea id="admUm" rows="3" maxlength="600" placeholder="Contoh: Batas revisi LPJ tanggal 5 Desember 2026 pukul 23.59 WITA.">${esc(s.pengumuman)}</textarea></label>
+      <p class="nt2">Kosongkan untuk menghilangkan pengumuman.</p></div>
+    <div class="asec"><h4>Isi yang ditampilkan</h4><p class="nt2">Hilangkan centang untuk menyembunyikan proker atau lampiran dari web. Isi di Google Doc tidak berubah.</p>${grup}</div>
+    <div class="asec"><h4>Nama pengurus di web</h4><p class="nt2">Kosongkan untuk memakai nama bawaan.</p><div class="anama">${nama}</div></div>
+    <div class="arow"><button type="button" class="tb pri" data-ax="simpan">Simpan tampilan web</button><span class="nt2" id="admWMsg">${esc(AD.msg)}</span></div>`;
+}
+function admAman(){
+  return `<div class="asec"><h4>PIN admin</h4><p class="nt2">Dipakai untuk membuka Kelola web. Setelah diganti, semua sesi admin lain ikut keluar.</p>
+      <div class="arow"><label class="l">PIN baru (6–12 angka)<input type="password" id="admP1" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+      <label class="l">Ulangi PIN baru<input type="password" id="admP2" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+      <button type="button" class="tb pri" data-ax="pin">Ganti PIN</button></div><p class="nt2" id="admPMsg"></p></div>
+    <div class="asec"><h4>Sandi form isian per lembaga</h4><p class="nt2">Sandi yang dipakai pengurus untuk masuk ke form isian. Setelah diganti, pengurus lembaga itu harus masuk lagi dengan sandi baru.</p>
+      <div class="arow"><label class="l" style="flex:0 0 140px">Lembaga<select id="admSL">${LEMS.map(l=>`<option>${l}</option>`).join("")}</select></label>
+      <label class="l">Sandi baru (6–40 karakter)<input type="text" id="admS1" maxlength="40" autocomplete="off"></label>
+      <button type="button" class="tb pri" data-ax="sandi">Ganti sandi</button></div><p class="nt2" id="admSMsg"></p></div>`;
+}
+function admPakaiRevisi(rev){
+  AD.rev=rev;
+  if(DATA){const sem=new Set((AD.set&&AD.set.sembunyi||[]).map(String));DATA.revisi=rev.filter(r=>!sem.has(String(r.pid)));redraw()}
+}
+$("admBtn").onclick=admBuka;
+$("adm").addEventListener("click",e=>{
+  if(e.target===$("adm"))return admTutup();
+  const t=e.target.closest("button");if(!t)return;
+  const ax=t.dataset.ax;
+  if(ax==="tutup")return admTutup();
+  if(ax==="keluar"){admSimpanTok(null);AD.set=null;return admLoginView("")}
+  if(t.dataset.at){AD.tab=t.dataset.at;AD.yakin=null;AD.msg="";return admRender()}
+  if(ax==="muat"){t.disabled=true;return jsonp({aksi:"adm_muat",tok:AD.tok}).then(admTerima).catch(e=>admGagal(e))}
+  if(t.dataset.ast){t.disabled=true;return jsonp({aksi:"adm_status",tok:AD.tok,id:t.dataset.ast,selesai:t.dataset.v}).then(r=>{admPakaiRevisi(r.revisi);admRender()}).catch(e=>{admGagal(e);t.disabled=false})}
+  if(t.dataset.adel){
+    const id=t.dataset.adel;
+    if(AD.yakin!==id){AD.yakin=id;admRender();setTimeout(()=>{if(AD.yakin===id){AD.yakin=null;if(AD.tab==="rev"&&!$("adm").hidden&&AD.set)admRender()}},5000);return}
+    AD.yakin=null;t.disabled=true;t.textContent="Menghapus…";
+    return jsonp({aksi:"adm_hapus",tok:AD.tok,id}).then(r=>{admPakaiRevisi(r.revisi);admRender()}).catch(e=>{admGagal(e);admRender()});
+  }
+  if(ax==="simpan"){
+    const kirim={revisiBuka:$("admRB").checked,pengumuman:$("admUm").value,
+      sembunyi:[...$("admP").querySelectorAll("[data-tampil]")].filter(c=>!c.checked).map(c=>c.dataset.tampil),
+      nama:Object.fromEntries([...$("admP").querySelectorAll("[data-anama]")].map(i=>[i.dataset.anama,i.value.trim()]).filter(x=>x[1]))};
+    const m=$("admWMsg");t.disabled=true;m.textContent="Menyimpan…";m.className="nt2";
+    return jsonp({aksi:"adm_setelan",tok:AD.tok,json:JSON.stringify(kirim)}).then(r=>{AD.set=r.setelan;AD.msg="Tersimpan. Web sudah memakai setelan baru.";m.textContent=AD.msg;t.disabled=false;muat()})
+      .catch(e=>{admGagal(e,m);t.disabled=false});
+  }
+  if(ax==="pin"){
+    const a=$("admP1").value.trim(),b=$("admP2").value.trim(),m=$("admPMsg");m.className="nt2 err";
+    if(!/^\d{6,12}$/.test(a)){m.textContent="PIN baru harus 6–12 angka.";return}
+    if(a!==b){m.textContent="Kedua PIN tidak sama.";return}
+    t.disabled=true;m.textContent="Menyimpan…";m.className="nt2";
+    return jsonp({aksi:"adm_pin",tok:AD.tok,baru:a}).then(r=>{admSimpanTok(r.token);$("admP1").value=$("admP2").value="";m.textContent="PIN sudah diganti. Pakai PIN baru mulai sekarang.";t.disabled=false})
+      .catch(e=>{admGagal(e,m);t.disabled=false});
+  }
+  if(ax==="sandi"){
+    const l=$("admSL").value,a=$("admS1").value.trim(),m=$("admSMsg");m.className="nt2 err";
+    if(a.length<6){m.textContent="Sandi baru minimal 6 karakter.";return}
+    t.disabled=true;m.textContent="Menyimpan…";m.className="nt2";
+    return jsonp({aksi:"adm_sandi",tok:AD.tok,lem:l,baru:a}).then(()=>{m.textContent=`Sandi ${l} sudah diganti menjadi "${a}". Bagikan ke pengurus ${l}.`;$("admS1").value="";t.disabled=false})
+      .catch(e=>{admGagal(e,m);t.disabled=false});
+  }
+});
+$("adm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const pin=$("admPin").value.trim(),m=$("admMsg");
+  if(!pin){m.textContent="Masukkan PIN dulu.";m.className="nt2 err";return}
+  m.textContent="Memeriksa…";m.className="nt2";
+  jsonp({aksi:"adm_masuk",pin}).then(admTerima).catch(e=>{m.textContent=aErr(e);m.className="nt2 err"});
+});
+$("adm").addEventListener("input",e=>{const t=e.target;if(t.dataset.af==="q"){AD.f.q=t.value;const pos=t.selectionStart;admRender();const n=$("admQ");n.focus();n.setSelectionRange(pos,pos)}});
+$("adm").addEventListener("change",e=>{const t=e.target;if(t.dataset.af&&t.dataset.af!=="q"){AD.f[t.dataset.af]=t.value;admRender()}});
+
 fromHash(); muat();
+if(!location.hash)bukaMenu();                // kunjungan pertama: tunjukkan menunya
 </script>
 
 </body></html>
