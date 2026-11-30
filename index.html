@@ -2,6 +2,8 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>LPJ Mubes Cita Karsa</title>
+<script>(function(){var t="light";try{t=localStorage.getItem("lpj-tema")||"light"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();
+function gantiTema(){var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("lpj-tema",n)}catch(e){}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Isi diambil langsung dari Google Doc LPJ IMF 2026 lewat web app Apps Script (form LPJ).
@@ -227,6 +229,21 @@ main[data-mode="lamp"] .pane.lamp{display:flex!important}
 .info .pp{font:inherit;font-weight:700;font-size:13px;background:var(--sel);border:1px solid var(--orange);color:var(--ink);padding:3px 10px;border-radius:8px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .info{padding-block:10px 6px}
 
+.tema{display:inline-flex;align-items:center;gap:6px;font:700 12px "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 11px;cursor:pointer;transition:background .2s}
+.tema:hover{background:rgba(255,255,255,.26)}
+.tema svg{width:14px;height:14px;transition:transform .4s}
+.tema:hover svg{transform:rotate(-20deg)}
+.tema .ik-matahari{display:none}
+:root[data-theme="dark"] .tema .ik-bulan{display:none}
+:root[data-theme="dark"] .tema .ik-matahari{display:inline}
+:root[data-theme="dark"] .tema .tl::before{content:"Terang"}
+:root[data-theme="dark"] .tema .tl{font-size:0}
+:root[data-theme="dark"] .tema .tl::before{font-size:12px}
+/* tema gelap (seperti awal), dipilih lewat tombol tema */
+:root[data-theme="dark"]{
+  --bg:#0F1828; --surface:#16223A; --ink:#E6ECF5; --muted:#9AA9BE; --line:#2A3A57; --desk:#0B1220;
+  --chip:#1F2E4B; --chip-ink:#C9D5E8; --sel:#3A2A1C; --navy:#0C1A33; --navy-2:#1F3A68; --orange:#E07B2E; --teal:#2BB3B1; --on-navy-muted:#C9D5E8; color-scheme:dark}
+:root[data-theme="dark"] .org b{color:var(--ink)}
 /* ================= Tampilan kaca + gerak halus ================= */
 :root{--glass:rgba(255,255,255,.74);--glass-2:rgba(255,255,255,.9);--glass-line:rgba(37,99,235,.12);--glow-a:rgba(249,115,22,.18);--glow-b:rgba(14,165,164,.16);--glow-c:rgba(37,99,235,.20);--shadow:0 10px 36px rgba(29,78,216,.10);--ease:cubic-bezier(.2,.8,.2,1)}
 body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent 60%),radial-gradient(700px 500px at 100% 0%,var(--glow-a),transparent 60%),radial-gradient(800px 600px at 60% 110%,var(--glow-b),transparent 60%),var(--bg);background-attachment:fixed}
@@ -327,6 +344,14 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
 .asec h4{margin:0;font-size:14px}
 .tw2{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root[data-theme="dark"]{--glass:rgba(22,34,58,.55);--glass-2:rgba(20,31,52,.9);--glass-line:rgba(201,213,232,.10);--glow-a:rgba(217,119,44,.20);--glow-b:rgba(43,179,177,.16);--glow-c:rgba(70,110,190,.22);--shadow:0 16px 50px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .band{background:rgba(12,26,51,.82);border-bottom-color:rgba(255,255,255,.08);box-shadow:none}
+:root[data-theme="dark"] .dim{background:rgba(5,10,20,.5)}
+:root[data-theme="dark"] .adm{background:rgba(5,10,20,.55)}
+:root[data-theme="dark"] .admp{box-shadow:0 30px 90px rgba(0,0,0,.45)}
+:root[data-theme="dark"] .side{box-shadow:8px 0 40px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .empty i{background:var(--chip);box-shadow:none}
+:root[data-theme="dark"] .org[aria-pressed="true"] b{color:#fff}
 @media (max-width:560px){.side .org{flex-direction:row;text-align:left;padding:7px 10px;gap:12px}.side .org span:first-of-type{display:block}.side .org img{width:34px;height:34px}}
 @media (min-width:901px){
   html,body{height:100%}
@@ -354,7 +379,7 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
   <div class="wrap">
     <div class="kab"><button type="button" class="hb" id="hb" aria-label="Buka menu lembaga, jabatan, dan proker" aria-controls="side" aria-expanded="false"><i></i></button><img src="img/citakarsa.png" alt="Logo Kabinet Cita Karsa">
       <div><small>Kabinet Cita Karsa</small><b>Musyawarah Besar 2026</b></div></div>
-    <div class="kanan"><a class="pdn" href="https://andirezki124.github.io/form-lpj/panduan.html" target="_blank" rel="noopener">Panduan ↗</a>
+    <div class="kanan"><button type="button" class="tema" onclick="gantiTema()" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"><svg class="ik-bulan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ik-matahari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="tl">Gelap</span></button><a class="pdn" href="https://andirezki124.github.io/form-lpj/panduan.html" target="_blank" rel="noopener">Panduan ↗</a>
     <div class="live" id="live"><i></i><span id="liveT" class="vh">Mengambil data dari Google Doc…</span><button type="button" id="reload" title="Perbarui data dari Google Doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Perbarui</button></div></div>
   </div>
 </header>
