@@ -372,6 +372,25 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
   .sheet{padding:16px 12px;font-size:14px}
   .live span{display:none}
 }
+
+/* ================= Warna per lembaga (berpindah halus saat ganti lembaga) =================
+   @property membuat variabel warna bisa dianimasikan; semua yang memakai var(--orange) dsb ikut berubah. */
+@property --ga{syntax:"<color>";inherits:true;initial-value:#1D4ED8}
+@property --gb{syntax:"<color>";inherits:true;initial-value:#2563EB}
+@property --gc{syntax:"<color>";inherits:true;initial-value:#0EA5A4}
+@property --orange{syntax:"<color>";inherits:true;initial-value:#F97316}
+@property --navy-2{syntax:"<color>";inherits:true;initial-value:#2563EB}
+:root{--ga:#1D4ED8;--gb:#2563EB;--gc:#0EA5A4;--orange:#F97316;--navy-2:#2563EB;
+  transition:--ga .8s ease,--gb .8s ease,--gc .8s ease,--orange .8s ease,--navy-2 .8s ease;
+  --glow-c:color-mix(in srgb,var(--ga) 20%,transparent);--glow-a:color-mix(in srgb,var(--orange) 18%,transparent);--glow-b:color-mix(in srgb,var(--gc) 16%,transparent)}
+:root[data-lem="himafi"]{--ga:#111827;--gb:#1E3A8A;--gc:#B8860B;--orange:#CA8A04;--navy-2:#1E40AF}
+:root[data-lem="hmgf"]{--ga:#7C2D12;--gb:#EA580C;--gc:#F59E0B;--orange:#EA580C;--navy-2:#9A3412}
+.band{background:linear-gradient(115deg,color-mix(in srgb,var(--ga) 95%,transparent),color-mix(in srgb,var(--gb) 92%,transparent) 55%,color-mix(in srgb,var(--gc) 90%,transparent))!important}
+:root[data-theme="dark"] .band{background:linear-gradient(115deg,color-mix(in srgb,var(--ga) 30%,#0C1A33),color-mix(in srgb,var(--gb) 22%,#0C1A33) 55%,color-mix(in srgb,var(--gc) 22%,#0C1A33))!important}
+:root[data-theme="dark"]{--glow-c:color-mix(in srgb,var(--ga) 28%,transparent);--glow-a:color-mix(in srgb,var(--orange) 20%,transparent);--glow-b:color-mix(in srgb,var(--gc) 16%,transparent)}
+:root[data-theme="dark"][data-lem="himafi"]{--orange:#D9A21B;--navy-2:#2B4FA8}
+:root[data-theme="dark"][data-lem="hmgf"]{--orange:#E0772F;--navy-2:#B45309}
+@media (prefers-reduced-motion:reduce){:root{transition:none}}
 </style>
 </head><body>
 
@@ -662,6 +681,7 @@ function go(o,r,pid,push=true){
   const ps=prokerOf(org,role).concat(lampiranOf(org,role)); prog=ps.find(p=>String(p.id)===String(pid))||ps[0]||null;
   if(SEL&&(!prog||SEL.pid!==prog.id)){SEL=null;$("rvbox").hidden=true}
   MORG=org;MROLE=role.id;
+  document.documentElement.setAttribute("data-lem",org.id);
   drawOrgs();drawRoles();drawInfo();drawPanes();
   const h=`#${org.id}-${role.id}`+(prog?`-${prog.id}`:""); if(push&&location.hash!==h)history.replaceState(null,"",h);
 }
