@@ -126,6 +126,7 @@ div.ada{box-shadow:inset 4px 0 0 var(--rc);border-radius:2px}
 .nt .h b{color:var(--c)}
 .nt .h small{color:#6B778A}
 .nt .h button+button{margin-left:0}
+.nt .h small.ok{margin-left:auto;color:#15803D;font-weight:700}
 .nt .h button.hp{color:#C2410C;border-color:#F5C2A5}
 .nt .h button.hp.yakin{background:#DC2626;border-color:#DC2626;color:#fff}
 .nt .h button{margin-left:auto;font:600 11.5px var(--f);border:1px solid #CBD3DF;background:#fff;color:#33415A;border-radius:999px;padding:1px 9px;cursor:pointer}
@@ -460,7 +461,7 @@ async function hapusRevisi(id,btn){
   catch(err){btn.disabled=false;btn.textContent="Gagal";alert("Gagal menghapus: "+err.message)}
 }
 function noteHtml(r,withLabel){
-  return `<div class="nt${r.selesai?" ok":""}" style="--c:${warna(r.nama)}"><div class="h"><b>${esc(r.nama)}</b><small>${esc(r.waktu)}</small>${withLabel?`<span class="lb">· ${esc(r.label)}</span>`:""}${revBuka()?`<button type="button" data-st="${esc(r.id)}" data-v="${r.selesai?0:1}">${r.selesai?"Buka lagi":"Tandai selesai"}</button>`+(kunciRev(r.id)?`<button type="button" class="hp${RDEL===r.id?" yakin":""}" data-rdel="${esc(r.id)}" title="Hanya kamu (penulis) yang melihat tombol ini">${RDEL===r.id?"Yakin hapus?":"Hapus"}</button>`:""):(r.selesai?"<small>selesai</small>":"")}</div><p>${esc(r.catatan)}</p></div>`;
+  return `<div class="nt${r.selesai?" ok":""}" style="--c:${warna(r.nama)}"><div class="h"><b>${esc(r.nama)}</b><small>${esc(r.waktu)}</small>${withLabel?`<span class="lb">· ${esc(r.label)}</span>`:""}${revBuka()&&kunciRev(r.id)?`<button type="button" data-st="${esc(r.id)}" data-v="${r.selesai?0:1}" title="Hanya kamu (penulis) yang melihat tombol ini">${r.selesai?"Buka lagi":"Tandai selesai"}</button><button type="button" class="hp${RDEL===r.id?" yakin":""}" data-rdel="${esc(r.id)}" title="Hanya kamu (penulis) yang melihat tombol ini">${RDEL===r.id?"Yakin hapus?":"Hapus"}</button>`:(r.selesai?`<small class="ok">✓ Selesai</small>`:"")}</div><p>${esc(r.catatan)}</p></div>`;
 }
 /* atribut untuk bagian yang bisa direvisi */
 function rvAttr(k,label,extra=""){
@@ -697,7 +698,7 @@ async function kirimRevisi(){
 }
 async function ubahStatus(id,v,btn){
   btn.disabled=true;btn.textContent="…";
-  try{const d=await jsonp({aksi:"status",id,selesai:v});DATA.revisi=d.revisi;redraw()}
+  try{const d=await jsonp({aksi:"status",id,selesai:v,kunci:kunciRev(id)});DATA.revisi=d.revisi;redraw()}
   catch(err){btn.disabled=false;btn.textContent="Gagal, coba lagi"}
 }
 document.addEventListener("click",e=>{
