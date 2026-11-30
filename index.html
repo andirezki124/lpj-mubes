@@ -186,6 +186,7 @@ main[data-mode="lamp"] .pane.lamp{display:flex!important}
 .hb i::before{top:-6px}.hb i::after{top:6px}
 .side{position:fixed;z-index:30;left:0;top:var(--hh,64px);bottom:0;width:min(340px,88vw);background:var(--surface);border-right:1px solid var(--line);box-shadow:8px 0 40px rgba(0,0,0,.35);overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s;padding-bottom:24px}
 .side.on{transform:none;visibility:visible}
+.side:focus{outline:none}
 .side .sh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top,0px));background:var(--navy);color:#fff;position:sticky;top:0;z-index:1}
 .side .sh b{font-size:15px}
 .side .sh button{border:0;background:rgba(255,255,255,.14);color:#fff;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer}
@@ -391,6 +392,16 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
 :root[data-theme="dark"][data-lem="himafi"]{--orange:#D9A21B;--navy-2:#2B4FA8}
 :root[data-theme="dark"][data-lem="hmgf"]{--orange:#E0772F;--navy-2:#B45309}
 @media (prefers-reduced-motion:reduce){:root{transition:none}}
+
+/* Sorotan kartu lembaga di menu mengikuti lembaga yang sedang dibuka (berpindah halus) */
+.side .og>.org{transition:border-color .35s ease,background-color .35s ease,box-shadow .35s ease,transform .2s cubic-bezier(.2,.8,.2,1)}
+.side .og>.org b{transition:color .35s ease}
+.side .og>.org[aria-pressed="true"]{border-color:var(--glass-line);background:transparent!important;box-shadow:none}
+.side .og.on>.org,
+.side .orgs:not(:has(.og.on)) .og>.org[aria-pressed="true"]{border-color:var(--orange);background:var(--sel)!important;box-shadow:inset 0 -3px 0 var(--orange),0 6px 18px color-mix(in srgb,var(--orange) 18%,transparent)}
+.side .og.on>.org b{color:var(--orange)}
+:root[data-theme="dark"] .side .og>.org[aria-pressed="true"] b{color:var(--ink)}
+:root[data-theme="dark"] .side .og.on>.org b{color:#fff}
 </style>
 </head><body>
 
@@ -405,7 +416,7 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
 
 <div class="wrap" id="umumW" hidden><div class="umum"><b>Pengumuman</b><span id="umum"></span></div></div>
 <div class="wrap info" id="info"></div>
-<aside class="side" id="side" aria-label="Menu LPJ">
+<aside class="side" id="side" aria-label="Menu LPJ" tabindex="-1">
   <h5>Lembaga, jabatan &amp; proker</h5><nav class="orgs" id="orgs" aria-label="Pilih lembaga, jabatan, dan proker"></nav>
   <div class="sfoot"><button type="button" class="admb" id="admBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kelola web</button></div>
 </aside>
@@ -548,11 +559,12 @@ function bukaMenu(){
   MORG=org;MROLE=role.id;drawOrgs();
   $("side").classList.add("on");$("dim").hidden=false;$("hb").setAttribute("aria-expanded","true");
   const c=$("side").querySelector(".jb.on");c&&c.scrollIntoView({block:"nearest"});
-  const f=$("side").querySelector('.org[aria-pressed="true"]');f&&f.focus({preventScroll:true});
+  $("side").focus({preventScroll:true});
 }
 function tutupMenu(){
   if(!$("side").classList.contains("on"))return;
   $("side").classList.remove("on");$("dim").hidden=true;$("hb").setAttribute("aria-expanded","false");$("hb").focus({preventScroll:true});
+  document.documentElement.setAttribute("data-lem",org.id);   // menu ditutup tanpa memilih: warna kembali ke lembaga yang tampil
 }
 function drawInfo(){
   const jab=role.dept?`Kepala Departemen ${role.label}`:`${role.label} ${org.abbr}`;
@@ -783,6 +795,7 @@ $("orgs").addEventListener("click",e=>{
     $("orgs").querySelectorAll(".og.on").forEach(x=>{x.classList.remove("on");x.firstElementChild.setAttribute("aria-expanded","false")});
     og.classList.toggle("on",on);ob.setAttribute("aria-expanded",String(on));
     MORG=on?ORGS.find(o=>o.id===og.dataset.og):null;MROLE=MORG===org?role.id:null;
+    document.documentElement.setAttribute("data-lem",(MORG||org).id);   // warna ikut lembaga yang dibuka
     og.querySelectorAll(".jb").forEach(x=>{const o2=x.querySelector(".jh").dataset.j===MROLE;x.classList.toggle("on",o2);x.firstElementChild.setAttribute("aria-expanded",String(o2))});
     return;
   }
