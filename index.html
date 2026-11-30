@@ -157,6 +157,19 @@ div.rv.ada{box-shadow:inset 4px 0 0 var(--rc);border-radius:2px}
 .rvbox .lama{max-height:180px;overflow:auto;border-radius:8px}
 @media (max-width:560px){.rvbox{right:8px;left:8px;bottom:8px;width:auto}}
 
+.progs .psep{flex:none;width:1px;align-self:stretch;background:var(--line);margin-inline:4px}
+.progs .plbl{flex:none;align-self:center;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.prog.lp .n{color:var(--teal);font-weight:800}
+main[data-mode="lamp"]{grid-template-columns:minmax(0,1fr)}
+main[data-mode="lamp"] .pane.lpj{display:none!important}
+main[data-mode="lamp"] .pane.lamp{display:flex!important}
+.lmp{font-size:13.5px;min-width:600px}
+.lmp th{text-align:center;vertical-align:middle}
+.lmp .r{text-align:right;white-space:nowrap}
+.lmp .c{text-align:center}
+.lmp img{display:block;max-width:120px;max-height:160px;margin:2px auto}
+.gbr{margin:0 0 14px;text-align:center}
+.gbr img{max-width:100%;border:1px solid #ddd}
 @media (min-width:901px){
   html,body{height:100%}
   body{display:flex;flex-direction:column}
@@ -244,7 +257,7 @@ const ORGS=[
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rp=n=>{n=Number(n)||0;return (n<0?"-":"")+"Rp"+String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,".")+",00"};
+const rp=n=>{n=Number(String(n??"").replace(/[^\d-]/g,""))||0;return (n<0?"-":"")+"Rp"+String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,".")+",00"};
 const para=(s,cls="")=>String(s||"").split(/\n+/).map(t=>t.trim()).filter(Boolean).map(t=>`<p class="${cls}">${esc(t)}</p>`).join("");
 
 /* jabatan di data form → id jabatan di web */
@@ -283,6 +296,9 @@ function rvNotesRow(k,cols){
   return rs.length?`<tr class="rvn"><td colspan="${cols}"><div class="nts">${rs.map(r=>noteHtml(r)).join("")}</div></td></tr>`:"";
 }
 const prokerOf=(o,r)=>DATA?DATA.proker.filter(p=>p.lem.toLowerCase()===o.id&&roleId(p.jabatan)===r.id):[];
+/* lampiran sekretaris (1.x) & bendahara (2.x): id "L1.1" supaya bisa direvisi seperti proker */
+const lampiranOf=(o,r)=>DATA&&DATA.lampiran?DATA.lampiran.filter(l=>l.lem.toLowerCase()===o.id&&roleId(l.jab)===r.id)
+  .map(l=>Object.assign(l,{id:"L"+l.kode,lamp:true,subbab:"Lampiran "+l.kode,selesai:l.waktu})):[];
 
 function drawOrgs(){
   $("orgs").innerHTML=ORGS.map(o=>`<button type="button" class="org" data-o="${o.id}" aria-pressed="${o===org}"><img src="${o.logo}" alt=""><div class="t"><b>${o.abbr}</b><span>${o.full}</span><span>${o.scope}</span></div></button>`).join("");
@@ -294,15 +310,17 @@ function drawRoles(){
 }
 function drawInfo(){
   const jab=role.dept?`Kepala Departemen ${role.label}`:`${role.label} ${org.abbr}`;
-  const ps=prokerOf(org,role), isi=ps.filter(p=>p.selesai).length;
-  $("info").innerHTML=`<b>${esc(jab)}</b><span>${esc(role.who)}</span>`+(DATA?`<span>${ps.length} program kerja · ${isi} sudah diisi</span>`:"")+
+  const ps=prokerOf(org,role), isi=ps.filter(p=>p.selesai).length, ls=lampiranOf(org,role);
+  $("info").innerHTML=`<b>${esc(jab)}</b><span>${esc(role.who)}</span>`+(DATA?`<span>${ps.length} program kerja · ${isi} sudah diisi${ls.length?` · ${ls.length} lampiran (${ls.filter(l=>l.waktu).length} diisi)`:""}</span>`:"")+
     (DATA&&perevisi().size?`<span class="rvleg">Perevisi: ${[...perevisi().values()].map(v=>`<i style="--c:${v.c}">${esc(v.nama)}</i>`).join("")}</span>`:"")+
     (DATA?`<span class="hint">Klik bagian tabel mana pun untuk menambah revisi.</span>`:"");
 }
 function drawProgs(){
-  const ps=prokerOf(org,role);
-  $("progs").hidden=!ps.length;
-  $("progs").innerHTML=ps.map((p,i)=>`<button type="button" class="prog" data-p="${p.id}" aria-pressed="${p===prog}" title="${esc(p.judul)}"><span class="dot${p.selesai?" on":""}"></span><span class="n">${i+1}.</span><span class="t">${esc(p.judul)}</span>${buka(p.id)?`<span class="rc" title="Revisi terbuka">${buka(p.id)}</span>`:""}</button>`).join("");
+  const ps=prokerOf(org,role), ls=lampiranOf(org,role);
+  $("progs").hidden=!ps.length&&!ls.length;
+  const lchip=l=>`<button type="button" class="prog lp" data-p="${l.id}" aria-pressed="${l===prog}" title="Lampiran ${esc(l.kode)} ${esc(l.judul)}"><span class="dot${l.waktu?" on":""}"></span><span class="n">${esc(l.kode)}</span><span class="t">${esc(l.judul)}</span>${buka(l.id)?`<span class="rc" title="Revisi terbuka">${buka(l.id)}</span>`:""}</button>`;
+  $("progs").innerHTML=(ps.length?`<span class="plbl">Proker</span>`:"")+ps.map((p,i)=>`<button type="button" class="prog" data-p="${p.id}" aria-pressed="${p===prog}" title="${esc(p.judul)}"><span class="dot${p.selesai?" on":""}"></span><span class="n">${i+1}.</span><span class="t">${esc(p.judul)}</span>${buka(p.id)?`<span class="rc" title="Revisi terbuka">${buka(p.id)}</span>`:""}</button>`).join("")
+    +(ls.length?`${ps.length?'<span class="psep"></span>':""}<span class="plbl">Lampiran</span>${ls.map(lchip).join("")}`:"");
 }
 
 function mtEmpty(icon,title,text,btn){
@@ -358,7 +376,40 @@ function drawPanes(keep){
   if(!keep){L.scrollTop=0;R.scrollTop=0}
   try{drawPanes2(L,R)}finally{if(keep){L.scrollTop=sl;R.scrollTop=sr}}
 }
+function lampSheet(l){
+  const kas=l.jenis==="kasA"||l.jenis==="kasB", kol=l.kolom||[], b=l.baris||[];
+  const uangK=new Set(["masuk","keluar"]);
+  const nilai=(x,k)=>uangK.has(k)?(String(x[k]??"").trim()?rp(x[k]):""):esc(x[k]??"");
+  const kr=revOf(l.id);
+  let isi;
+  if(l.jenis==="gambar"){
+    isi=(l.gambar||[]).length?l.gambar.map((g,i)=>`<figure ${rvAttr("lamp:img:"+i,"Gambar "+(i+1),"gbr")}>${img(g,"Gambar "+(i+1))}</figure>`).join("")
+      :`<p class="kosong">Belum diisi lewat form LPJ.</p>`;
+  }else{
+    let th;
+    if(l.jenis==="kasA") th=`<tr><th colspan="5">${esc(l.tajuk||"")}</th></tr><tr><th>No</th><th>Sumber Dana</th><th>Pemasukan</th><th>Keterangan</th><th>Bukti/Nota</th></tr>`;
+    else if(l.jenis==="kasB") th=`<tr><th rowspan="2">No</th><th rowspan="2">Waktu</th><th colspan="2">Pemasukan</th><th colspan="2">Pengeluaran</th><th rowspan="2">Nota atau Kwitansi</th></tr><tr><th>Jumlah</th><th>Ket</th><th>Jumlah</th><th>Ket</th></tr>`;
+    else th=`<tr><th>No</th>${kol.map(k=>`<th>${esc(k[1])}</th>`).join("")}</tr>`;
+    const nCol=1+kol.length+(kas?1:0);
+    const rows=b.length?b.map((x,i)=>`<tr ${rvAttr("lamp:row:"+i,"Baris "+(i+1)+(kol[0]&&x[kol[0][0]]?": "+x[kol[0][0]]:""))}><td class="c">${i+1}</td>${kol.map(k=>`<td${uangK.has(k[0])?' class="r"':""}>${nilai(x,k[0])}</td>`).join("")}${kas?`<td class="c">${x.img?img(x.img,"Bukti "+(i+1)):""}</td>`:""}</tr>`).join("")
+      :`<tr><td colspan="${nCol}" class="kosong c">Belum diisi lewat form LPJ.</td></tr>`;
+    let tot="";
+    if(kas&&b.length){
+      const n=v=>Number(String(v??"").replace(/[^\d-]/g,""))||0;
+      const m=b.reduce((s,x)=>s+n(x.masuk),0), k=b.reduce((s,x)=>s+n(x.keluar),0);
+      tot=l.jenis==="kasA"
+        ?`<tr ${rvAttr("lamp:jumlah","Baris Jumlah")}><td colspan="2"><b>Jumlah</b></td><td class="r"><b>${rp(m)}</b></td><td colspan="2"></td></tr>`
+        :`<tr ${rvAttr("lamp:jumlah","Baris Jumlah")}><td colspan="2"><b>Jumlah</b></td><td class="r"><b>${rp(m)}</b></td><td></td><td class="r"><b>${rp(k)}</b></td><td colspan="2"></td></tr>
+          <tr ${rvAttr("lamp:saldo","Baris Saldo Akhir")}><td colspan="2"><b>Saldo Akhir</b></td><td colspan="5"><b>${rp(m-k)}</b></td></tr>`;
+    }
+    isi=`<div class="tw"><table class="lmp">${th}${rows}${tot}</table></div>`;
+  }
+  return `<article class="sheet land"><div ${rvAttr("lamp:cap","Judul lampiran","cap")}><b>Lampiran ${esc(l.kode)}</b> ${esc(l.judul)}</div>${isi}
+    ${kr.length?`<div class="rvlist nts"><h4>Revisi lampiran (${kr.length})</h4>${kr.map(r=>noteHtml(r,true)).join("")}</div>`:""}</article>`;
+}
 function drawPanes2(L,R){
+  $("main").dataset.mode=prog&&prog.lamp?"lamp":"";
+  $("switch").hidden=!!(prog&&prog.lamp);
   $("lpjO").href=DOC;$("lampO").href=DOC;
   if(!DATA){
     const t=$("live").classList.contains("bad");
@@ -368,6 +419,10 @@ function drawPanes2(L,R){
   if(!prog){
     L.innerHTML=R.innerHTML=mtEmpty("—","Tidak ada program kerja","Jabatan ini tidak memiliki program kerja di Bab 3.");
     $("lpjT").textContent="";$("lampT").textContent="";return;
+  }
+  if(prog.lamp){
+    $("lampT").textContent=`Lampiran ${prog.kode} · ${prog.judul}`+(prog.waktu?` · ditulis ${prog.waktu}`:"");
+    L.innerHTML="";R.innerHTML=lampSheet(prog);return;
   }
   $("lpjT").textContent=`${prog.subbab} · ${prog.judul}`;
   L.innerHTML=lpjSheet(prog);
@@ -383,7 +438,7 @@ function drawPanes2(L,R){
 
 function go(o,r,pid,push=true){
   org=ORGS.find(x=>x.id===o)||ORGS[0]; role=org.roles.find(x=>x.id===r)||org.roles[0];
-  const ps=prokerOf(org,role); prog=ps.find(p=>String(p.id)===String(pid))||ps[0]||null;
+  const ps=prokerOf(org,role).concat(lampiranOf(org,role)); prog=ps.find(p=>String(p.id)===String(pid))||ps[0]||null;
   if(SEL&&(!prog||SEL.pid!==prog.id)){SEL=null;$("rvbox").hidden=true}
   drawOrgs();drawRoles();drawInfo();drawProgs();drawPanes();
   const h=`#${org.id}-${role.id}`+(prog?`-${prog.id}`:""); if(push&&location.hash!==h)history.replaceState(null,"",h);
