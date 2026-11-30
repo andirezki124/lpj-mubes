@@ -117,9 +117,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;pad
 /* Revisi: klik bagian tabel → catatan berwarna per perevisi */
 .rv{cursor:pointer}
 .rv:hover>td,.rv:hover>th,div.rv:hover{background:#FFF6EC}
-.rv.ada>td,.rv.ada>th,div.rv.ada{background:color-mix(in srgb,var(--rc) 9%,#fff)}
-.rv.ada>:first-child{box-shadow:inset 4px 0 0 var(--rc)}
-div.rv.ada{box-shadow:inset 4px 0 0 var(--rc);border-radius:2px}
+.ada>td,.ada>th,div.ada{background:color-mix(in srgb,var(--rc) 9%,#fff)}
+.ada>:first-child{box-shadow:inset 4px 0 0 var(--rc)}
+div.ada{box-shadow:inset 4px 0 0 var(--rc);border-radius:2px}
 .rv.pilih>td,.rv.pilih>th,div.rv.pilih{background:#FCE3CC!important}
 .rvn>td{padding:4px 8px 6px;background:#FAFAFA}
 .nts{font-family:var(--f);font-size:12.5px;line-height:1.5;color:#1B2638;text-align:left}
@@ -138,6 +138,10 @@ div.rv.ada{box-shadow:inset 4px 0 0 var(--rc);border-radius:2px}
 .rvleg i{font-style:normal;display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600}
 .rvleg i::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .hint{font-size:12px;color:var(--muted)}
+.umum{display:flex;gap:10px;align-items:flex-start;margin-top:12px;background:#FFF4E5;color:#5A3A0A;border:1px solid #F2C98A;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.umum b{flex:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--orange);color:#fff;border-radius:6px;padding:2px 8px;margin-top:1px}
+.band .pdn{font-size:12px;font-weight:600;color:var(--on-navy-muted);text-decoration:none;border-bottom:1px dotted currentColor}
+.band .kanan{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .rvbox{position:fixed;z-index:20;right:16px;bottom:16px;width:min(440px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(10,20,40,.28);padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 32px);overflow:auto}
 .rvbox .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .rvbox small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
@@ -196,10 +200,12 @@ main[data-mode="lamp"] .pane.lamp{display:flex!important}
   <div class="wrap">
     <div class="kab"><img src="img/citakarsa.png" alt="Logo Kabinet Cita Karsa">
       <div><small>Kabinet Cita Karsa</small><b>Musyawarah Besar 2026</b><span>Laporan Pertanggungjawaban Pengurus · Jurusan Fisika FMIPA Unmul</span></div></div>
-    <div class="live" id="live"><i></i><span id="liveT">Mengambil data dari Google Doc…</span><button type="button" id="reload">Perbarui</button></div>
+    <div class="kanan"><a class="pdn" href="https://andirezki124.github.io/form-lpj/panduan.html" target="_blank" rel="noopener">Panduan ↗</a>
+    <div class="live" id="live"><i></i><span id="liveT">Mengambil data dari Google Doc…</span><button type="button" id="reload">Perbarui</button></div></div>
   </div>
 </header>
 
+<div class="wrap" id="umumW" hidden><div class="umum"><b>Pengumuman</b><span id="umum"></span></div></div>
 <section class="wrap orgs" id="orgs" aria-label="Pilih lembaga"></section>
 <nav class="wrap roles" id="roles" aria-label="Pilih jabatan"></nav>
 <div class="wrap info" id="info"></div>
@@ -269,6 +275,9 @@ function roleId(j){
   return j;
 }
 
+const SET=()=>(DATA&&DATA.setelan)||{revisiBuka:true,pengumuman:"",nama:{}};
+const revBuka=()=>SET().revisiBuka!==false;
+const siapa=(o,r)=>(SET().nama||{})[o.id+"-"+r.id]||r.who;
 let DATA=null, DOC="#", org=ORGS[0], role=org.roles[0], prog=null, SEL=null;
 
 /* ----- revisi ----- */
@@ -283,13 +292,13 @@ function warna(n){const m=perevisi(),k=kunciNama(n);return m.has(k)?m.get(k).c:(
 const revOf=(pid,k)=>(DATA&&DATA.revisi||[]).filter(r=>r.pid===pid&&(k==null||r.bagian===k));
 const buka=pid=>revOf(pid).filter(r=>!r.selesai).length;
 function noteHtml(r,withLabel){
-  return `<div class="nt${r.selesai?" ok":""}" style="--c:${warna(r.nama)}"><div class="h"><b>${esc(r.nama)}</b><small>${esc(r.waktu)}</small>${withLabel?`<span class="lb">· ${esc(r.label)}</span>`:""}<button type="button" data-st="${esc(r.id)}" data-v="${r.selesai?0:1}">${r.selesai?"Buka lagi":"Tandai selesai"}</button></div><p>${esc(r.catatan)}</p></div>`;
+  return `<div class="nt${r.selesai?" ok":""}" style="--c:${warna(r.nama)}"><div class="h"><b>${esc(r.nama)}</b><small>${esc(r.waktu)}</small>${withLabel?`<span class="lb">· ${esc(r.label)}</span>`:""}${revBuka()?`<button type="button" data-st="${esc(r.id)}" data-v="${r.selesai?0:1}">${r.selesai?"Buka lagi":"Tandai selesai"}</button>`:(r.selesai?"<small>selesai</small>":"")}</div><p>${esc(r.catatan)}</p></div>`;
 }
 /* atribut untuk bagian yang bisa direvisi */
 function rvAttr(k,label,extra=""){
   const rs=prog?revOf(prog.id,k):[], open=rs.filter(r=>!r.selesai), last=open[open.length-1];
-  const cls=(extra?extra+" ":"")+"rv"+(open.length?" ada":"")+(SEL&&SEL.k===k?" pilih":"");
-  return `class="${cls}" data-k="${esc(k)}" data-l="${esc(label)}"${last?` style="--rc:${warna(last.nama)}"`:""} title="Klik untuk merevisi: ${esc(label)}"`;
+  const cls=(extra?extra+" ":"")+(revBuka()?"rv":"rvx")+(open.length?" ada":"")+(SEL&&SEL.k===k?" pilih":"");
+  return `class="${cls}" data-k="${esc(k)}" data-l="${esc(label)}"${last?` style="--rc:${warna(last.nama)}"`:""}${revBuka()?` title="Klik untuk merevisi: ${esc(label)}"`:""}`;
 }
 function rvNotesRow(k,cols){
   const rs=prog?revOf(prog.id,k):[];
@@ -311,9 +320,9 @@ function drawRoles(){
 function drawInfo(){
   const jab=role.dept?`Kepala Departemen ${role.label}`:`${role.label} ${org.abbr}`;
   const ps=prokerOf(org,role), isi=ps.filter(p=>p.selesai).length, ls=lampiranOf(org,role);
-  $("info").innerHTML=`<b>${esc(jab)}</b><span>${esc(role.who)}</span>`+(DATA?`<span>${ps.length} program kerja · ${isi} sudah diisi${ls.length?` · ${ls.length} lampiran (${ls.filter(l=>l.waktu).length} diisi)`:""}</span>`:"")+
+  $("info").innerHTML=`<b>${esc(jab)}</b><span>${esc(siapa(org,role))}</span>`+(DATA?`<span>${ps.length} program kerja · ${isi} sudah diisi${ls.length?` · ${ls.length} lampiran (${ls.filter(l=>l.waktu).length} diisi)`:""}</span>`:"")+
     (DATA&&perevisi().size?`<span class="rvleg">Perevisi: ${[...perevisi().values()].map(v=>`<i style="--c:${v.c}">${esc(v.nama)}</i>`).join("")}</span>`:"")+
-    (DATA?`<span class="hint">Klik bagian tabel mana pun untuk menambah revisi.</span>`:"");
+    (DATA?`<span class="hint">${revBuka()?"Klik bagian tabel mana pun untuk menambah revisi.":"Revisi sedang ditutup."}</span>`:"");
 }
 function drawProgs(){
   const ps=prokerOf(org,role), ls=lampiranOf(org,role);
@@ -505,7 +514,9 @@ function muat(){
   const live=$("live"); live.className="live"; $("liveT").textContent="Mengambil data dari Google Doc…";
   if(!DATA) drawPanes();
   jsonp({data:1}).then(d=>{
-    const awal=!DATA; DATA=d; DOC=d.doc||"#"; live.className="live ok"; $("liveT").textContent="Langsung dari Google Doc · "+d.dimuat;
+    const awal=!DATA; DATA=d; DOC=d.doc||"#";
+    const um=String(SET().pengumuman||"").trim(); $("umumW").hidden=!um; $("umum").textContent=um;
+    if(!revBuka()&&SEL){SEL=null;$("rvbox").hidden=true} live.className="live ok"; $("liveT").textContent="Langsung dari Google Doc · "+d.dimuat;
     if(awal){const h=location.hash.slice(1).split("-");go(h[0]||org.id,h[1]||role.id,h[2],false)}
     else{const pid=prog&&prog.id;go(org.id,role.id,pid,false);if(SEL)isiLama()}
   }).catch(()=>{live.className="live bad";$("liveT").textContent="Gagal memuat data";if(!DATA)drawPanes()});
