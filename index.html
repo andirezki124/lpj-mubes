@@ -192,7 +192,13 @@ main[data-mode="lamp"] .pane.lamp{display:flex!important}
 .side .org img{width:34px;height:34px}
 .side .org b{font-size:14px}
 .side .org span+span{display:none}
-.tree{padding:0 12px;display:flex;flex-direction:column;gap:4px}
+.tree{display:flex;flex-direction:column;gap:4px;margin:6px 0 4px 14px;padding-left:10px;border-left:2px solid var(--line)}
+.og>.ol{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.og.on>.ol{grid-template-rows:1fr;opacity:1}
+.og>.ol>.oli{overflow:hidden}
+.og>.org{width:100%}
+.og>.org .ocar{margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
+.og.on>.org .ocar{transform:rotate(45deg)}
 .tree .glbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 4px 2px}
 .jh{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid transparent;background:var(--chip);color:var(--chip-ink);border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit}
 .jh:hover{border-color:var(--line)}
@@ -355,8 +361,7 @@ body{background:radial-gradient(900px 600px at 8% -10%,var(--glow-c),transparent
 <div class="wrap" id="umumW" hidden><div class="umum"><b>Pengumuman</b><span id="umum"></span></div></div>
 <div class="wrap info" id="info"></div>
 <aside class="side" id="side" aria-label="Menu LPJ">
-  <h5>Lembaga</h5><section class="orgs" id="orgs"></section>
-  <h5>Jabatan &amp; proker</h5><nav class="tree" id="roles"></nav>
+  <h5>Lembaga, jabatan &amp; proker</h5><nav class="orgs" id="orgs" aria-label="Pilih lembaga, jabatan, dan proker"></nav>
   <div class="sfoot"><button type="button" class="admb" id="admBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kelola web</button></div>
 </aside>
 <div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-label="Kelola web"><div class="admp" id="admP"></div></div>
@@ -473,10 +478,10 @@ const lampiranOf=(o,r)=>DATA&&DATA.lampiran?DATA.lampiran.filter(l=>l.lem.toLowe
   .map(l=>Object.assign(l,{id:"L"+l.kode,lamp:true,subbab:"Lampiran "+l.kode,selesai:l.waktu})):[];
 
 function drawOrgs(){
-  $("orgs").innerHTML=ORGS.map(o=>`<button type="button" class="org" data-o="${o.id}" aria-pressed="${o===MORG}"><img src="${o.logo}" alt=""><div class="t"><b>${o.abbr}</b><span>${o.full}</span><span>${o.scope}</span></div></button>`).join("");
+  $("orgs").innerHTML=ORGS.map(o=>`<div class="og${o===MORG?" on":""}" data-og="${o.id}"><button type="button" class="org" data-o="${o.id}" aria-pressed="${o===org}" aria-expanded="${o===MORG}"><img src="${o.logo}" alt=""><div class="t"><b>${o.abbr}</b><span>${o.full}</span><span>${o.scope}</span></div><i class="ocar"></i></button><div class="ol"><div class="oli"><div class="tree">${pohon(o)}</div></div></div></div>`).join("");
 }
-function drawRoles(){
-  const o=MORG;
+function drawRoles(){drawOrgs()}
+function pohon(o){
   const progBtn=(p,i,r)=>{
     const on=o===org&&r===role&&p===prog, rc=buka(p.id);
     return p.lamp
@@ -484,7 +489,7 @@ function drawRoles(){
       :`<button type="button" class="prog" data-r="${r.id}" data-p="${p.id}" aria-pressed="${on}"><span class="dot${p.selesai?" on":""}"></span><span class="n">${i+1}.</span><span class="t">${esc(p.judul)}</span>${rc?`<span class="rc" title="Revisi terbuka">${rc}</span>`:""}</button>`;
   };
   const jab=r=>{
-    const ps=prokerOf(o,r), ls=lampiranOf(o,r), open=MROLE===r.id;
+    const ps=prokerOf(o,r), ls=lampiranOf(o,r), open=o===MORG&&MROLE===r.id;
     const rc=ps.concat(ls).reduce((n,p)=>n+buka(p.id),0);
     const isi=!DATA?`<span class="nol">Memuat…</span>`
       :(ps.length||ls.length)?(ps.length?`<span class="plbl">Proker</span>${ps.map((p,i)=>progBtn(p,i,r)).join("")}`:"")+(ls.length?`<span class="plbl">Lampiran</span>${ls.map(l=>progBtn(l,0,r)).join("")}`:"")
@@ -492,10 +497,10 @@ function drawRoles(){
     return `<div class="jb${open?" on":""}${o===org&&r===role?" cur":""}"><button type="button" class="jh" data-j="${r.id}" aria-expanded="${open}"><span class="jt"><b>${esc(r.dept?"Dept. "+r.label:r.label)}</b><small>${esc(siapa(o,r))}</small></span>${DATA?`<span class="cnt">${ps.length+ls.length}</span>`:""}${rc?`<span class="rc" title="Revisi terbuka">${rc}</span>`:""}<i class="car"></i></button><div class="jl"><div class="jli">${isi}</div></div></div>`;
   };
   const inti=o.roles.filter(r=>!r.dept), dept=o.roles.filter(r=>r.dept);
-  $("roles").innerHTML=`<span class="glbl">Pengurus inti</span>${inti.map(jab).join("")}`+(dept.length?`<span class="glbl">Departemen</span>${dept.map(jab).join("")}`:"");
+  return `<span class="glbl">Pengurus inti</span>${inti.map(jab).join("")}`+(dept.length?`<span class="glbl">Departemen</span>${dept.map(jab).join("")}`:"");
 }
 function bukaMenu(){
-  MORG=org;MROLE=role.id;drawOrgs();drawRoles();
+  MORG=org;MROLE=role.id;drawOrgs();
   $("side").classList.add("on");$("dim").hidden=false;$("hb").setAttribute("aria-expanded","true");
   const c=$("side").querySelector(".jb.on");c&&c.scrollIntoView({block:"nearest"});
   const f=$("side").querySelector('.org[aria-pressed="true"]');f&&f.focus({preventScroll:true});
@@ -723,14 +728,22 @@ function muat(){
   }).catch(()=>{live.className="live bad";$("liveT").textContent="Gagal memuat data";live.title="Gagal memuat data, tekan Perbarui";if(!DATA)drawPanes()});
 }
 
-$("orgs").addEventListener("click",e=>{const b=e.target.closest(".org");if(!b)return;MORG=ORGS.find(o=>o.id===b.dataset.o)||ORGS[0];MROLE=MORG===org?role.id:null;drawOrgs();drawRoles()});
-$("roles").addEventListener("click",e=>{
+$("orgs").addEventListener("click",e=>{
   const p=e.target.closest(".prog");
-  if(p){go(MORG.id,p.dataset.r,p.dataset.p);tutupMenu();return}
+  if(p){go(p.closest(".og").dataset.og,p.dataset.r,p.dataset.p);tutupMenu();return}
+  const ob=e.target.closest(".org");
+  if(ob){                                    // buka/tutup lembaga: lembaga lain turun memberi ruang
+    const og=ob.parentElement, on=!og.classList.contains("on");
+    $("orgs").querySelectorAll(".og.on").forEach(x=>{x.classList.remove("on");x.firstElementChild.setAttribute("aria-expanded","false")});
+    og.classList.toggle("on",on);ob.setAttribute("aria-expanded",String(on));
+    MORG=on?ORGS.find(o=>o.id===og.dataset.og):null;MROLE=MORG===org?role.id:null;
+    og.querySelectorAll(".jb").forEach(x=>{const o2=x.querySelector(".jh").dataset.j===MROLE;x.classList.toggle("on",o2);x.firstElementChild.setAttribute("aria-expanded",String(o2))});
+    return;
+  }
   const j=e.target.closest(".jh");
   if(j){
     const jb=j.parentElement, on=!jb.classList.contains("on");
-    $("roles").querySelectorAll(".jb.on").forEach(x=>{x.classList.remove("on");x.firstElementChild.setAttribute("aria-expanded","false")});
+    jb.closest(".tree").querySelectorAll(".jb.on").forEach(x=>{x.classList.remove("on");x.firstElementChild.setAttribute("aria-expanded","false")});
     jb.classList.toggle("on",on);j.setAttribute("aria-expanded",String(on));MROLE=on?j.dataset.j:null;
   }
 });
